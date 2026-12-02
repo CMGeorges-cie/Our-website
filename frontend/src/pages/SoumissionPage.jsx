@@ -18,6 +18,8 @@ import {
   Upload,
   X,
   Loader2,
+  CheckCircle2,
+  AlertTriangle,
   Flame,
   Hammer,
   Wrench as WrenchIcon, Snowflake, Tv,
@@ -79,6 +81,8 @@ export default function SoumissionPage() {
   const recaptchaRef = useRef(null);
   const fileInputRef = useRef(null);
   const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [uploading, setUploading] = useState(false);
   const [photos, setPhotos] = useState([]);  // [{file, preview, url}]
   const [recaptchaToken, setRecaptchaToken] = useState(null);
@@ -190,6 +194,7 @@ export default function SoumissionPage() {
     }
     
     setLoading(true);
+    setSubmitError('');
 
     try {
       // Upload photos first
@@ -210,15 +215,31 @@ export default function SoumissionPage() {
       }
       
       await publicApi.createLead(data);
+      // Confirmation PERSISTANTE dans la page (avant : un simple toast de
+      // quelques secondes suivi d'une redirection — facile à manquer, le
+      // visiteur ne savait pas si sa demande était partie).
+      setSubmitted(true);
       toast.success('Demande envoyée avec succès!', {
         description: 'Nous vous contacterons dans les plus brefs délais.'
       });
-      navigate('/');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (error) {
       console.error('Error submitting lead:', error);
-      toast.error('Erreur lors de l\'envoi', {
-        description: error.response?.data?.detail || 'Veuillez réessayer.'
-      });
+      // Message d'erreur CLAIR et PERSISTANT (avant : seul un toast temporaire
+      // s'affichait; s'il était manqué, l'échec paraissait « silencieux » et
+      // le formulaire semblait simplement se réinitialiser).
+      let message;
+      if (error.code === 'ECONNABORTED') {
+        message = "Le serveur met trop de temps à répondre (il démarre peut-être à froid). Votre demande n'a PAS été envoyée. Attendez une minute puis réessayez, ou appelez-nous au 514-386-1743.";
+      } else if (error.response?.data?.detail) {
+        message = error.response.data.detail;
+      } else if (!error.response) {
+        message = "Impossible de joindre le serveur. Votre demande n'a PAS été envoyée. Vérifiez votre connexion puis réessayez, ou appelez-nous au 514-386-1743.";
+      } else {
+        message = "Une erreur est survenue lors de l'envoi. Votre demande n'a PAS été envoyée. Veuillez réessayer, ou appelez-nous au 514-386-1743.";
+      }
+      setSubmitError(message);
+      toast.error('Erreur lors de l\'envoi', { description: message });
       // Reset reCAPTCHA on error
       if (recaptchaRef.current) {
         recaptchaRef.current.reset();
@@ -270,6 +291,22 @@ export default function SoumissionPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
+              {submitted ? (
+                <div className="text-center py-10" data-testid="soumission-succes">
+                  <CheckCircle2 className="h-16 w-16 text-green-500 mx-auto mb-4" />
+                  <h2 className="text-2xl font-bold text-[#1a365d] font-['Outfit'] mb-3">
+                    Demande envoyée avec succès!
+                  </h2>
+                  <p className="text-gray-600 max-w-md mx-auto mb-8">
+                    Merci! Nous avons bien reçu votre demande de soumission et nous
+                    vous contacterons dans les plus brefs délais. Un courriel de
+                    confirmation vient de vous être envoyé.
+                  </p>
+                  <Button onClick={() => navigate('/')} className="btn-accent" size="lg">
+                    Retour à l'accueil
+                  </Button>
+                </div>
+              ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Service Type */}
                 <div className="form-group">
@@ -589,6 +626,18 @@ export default function SoumissionPage() {
                   </div>
                 )}
 
+                {/* Erreur d'envoi — bannière persistante, jamais silencieuse */}
+                {submitError && (
+                  <div
+                    className="flex items-start gap-3 rounded-lg border border-red-300 bg-red-50 p-4 text-red-800"
+                    data-testid="soumission-erreur"
+                    role="alert"
+                  >
+                    <AlertTriangle className="h-5 w-5 mt-0.5 shrink-0" />
+                    <p className="text-sm">{submitError}</p>
+                  </div>
+                )}
+
                 {/* Submit */}
                 <Button 
                   type="submit" 
@@ -607,6 +656,7 @@ export default function SoumissionPage() {
                   )}
                 </Button>
               </form>
+              )}
             </CardContent>
           </Card>
         </div>
