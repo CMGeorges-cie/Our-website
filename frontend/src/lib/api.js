@@ -71,7 +71,12 @@ export const publicApi = {
   getServices: () => api.get('/services', { timeout: 8000 }),
   getPortfolio: () => api.get('/portfolio', { timeout: 8000 }),
   getSocialPosts: () => api.get('/social-posts', { timeout: 8000 }),
-  createLead: (data) => api.post('/leads', data),
+  // Délai généreux pour l'envoi d'une demande : le backend (palier gratuit)
+  // peut prendre 30 à 60 s à démarrer à froid. Sans délai explicite, l'attente
+  // est interminable et le visiteur abandonne sans savoir si c'est envoyé.
+  // Le délai de 120 s laisse le temps au serveur de se réveiller; au-delà,
+  // l'erreur « timeout » est traduite en message clair dans le formulaire.
+  createLead: (data) => api.post('/leads', data, { timeout: 120000 }),
 };
 
 // Admin API
