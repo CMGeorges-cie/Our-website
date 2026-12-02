@@ -35,7 +35,18 @@ load_dotenv(ROOT_DIR / '.env')
 
 # MongoDB connection
 mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
+# Délais courts et explicites : avec les valeurs par défaut de pymongo
+# (sélection de serveur 30 s, aucun délai socket), une base injoignable
+# bloque chaque opération des dizaines de secondes — c'est ce qui rendait
+# l'envoi du formulaire interminable puis « silencieux » côté visiteur.
+# Ici, une base injoignable fait échouer l'opération en ~8 s, et les routes
+# publiques (ex. POST /leads) peuvent dégrader proprement (voir routers/leads.py).
+client = AsyncIOMotorClient(
+    mongo_url,
+    serverSelectionTimeoutMS=8000,
+    connectTimeoutMS=8000,
+    socketTimeoutMS=20000,
+)
 db = client[os.environ['DB_NAME']]
 
 # Configuration
