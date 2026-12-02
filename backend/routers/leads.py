@@ -76,10 +76,18 @@ def build_leads_router(
         # Sauvegarde « au mieux » : si la base de données est injoignable,
         # la demande ne doit jamais être perdue — les notifications courriel
         # ci-dessous deviennent la trace, et le client reçoit sa confirmation.
+        db_saved = True
         try:
             await asyncio.wait_for(db.leads.insert_one(doc), timeout=6)
         except Exception as exc:
-            logger.warning("Lead: sauvegarde BD échouée (%s) — notification courriel seule", exc)
+            db_saved = False
+            # Niveau ERROR (pas un simple avertissement) : si la sauvegarde BD
+            # échoue, la notification courriel est la SEULE trace du lead.
+            # Ce message doit ressortir immédiatement dans les journaux Render.
+            logger.error(
+                "Lead %s: sauvegarde BD échouée (%s: %s) — notification courriel seule",
+                lead.id, type(exc).__name__, exc,
+            )
 
         try:
             await asyncio.wait_for(
