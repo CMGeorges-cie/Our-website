@@ -112,6 +112,7 @@ export const adminApi = {
   
   // Projects
   getProjects: (params = {}) => api.get('/admin/projects', { params }),
+  
   getProject: (id) => api.get(`/admin/projects/${id}`),
   createProject: (data) => api.post('/admin/projects', data),
   updateProject: (id, data) => api.patch(`/admin/projects/${id}`, data),
@@ -121,6 +122,13 @@ export const adminApi = {
   createAction: (data) => api.post('/admin/actions', data),
   updateAction: (id, data) => api.patch(`/admin/actions/${id}`, data),
   deleteAction: (id) => api.delete(`/admin/actions/${id}`),
+  
+  // Plans (outil « Faire un plan »)
+  getPlans: (params = {}) => api.get('/admin/plans', { params }),
+  getPlan: (id) => api.get(`/admin/plans/${id}`),
+  createPlan: (data) => api.post('/admin/plans', data),
+  updatePlan: (id, data) => api.patch(`/admin/plans/${id}`, data),
+  deletePlan: (id) => api.delete(`/admin/plans/${id}`),
   uploadProjectPhotos: (id, formData) => api.post(`/admin/projects/${id}/photos`, formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   deleteProjectPhoto: (id, photoId) => api.delete(`/admin/projects/${id}/photos/${photoId}`),
   
