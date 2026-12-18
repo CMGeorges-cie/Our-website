@@ -111,8 +111,7 @@ export const adminApi = {
   revokePaymentLink: (id) => api.delete(`/admin/invoices/${id}/payment-link`),
   
   // Projects
-  getProjects: (params = {}) => api.get('/admin/projects', { params }),
-  
+  getProjects: (params = {}) => api.get('/admin/projects', { params }),  
   getProject: (id) => api.get(`/admin/projects/${id}`),
   createProject: (data) => api.post('/admin/projects', data),
   updateProject: (id, data) => api.patch(`/admin/projects/${id}`, data),
