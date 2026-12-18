@@ -25,6 +25,7 @@ import {
   KeyRound,
   Settings2,
   CalendarDays,
+  Ruler,
 } from 'lucide-react';
 import { authApi } from '@/lib/api';
 import { isAuthenticated, clearAuthData, getCurrentUser } from '@/lib/utils';
@@ -40,6 +41,7 @@ const sidebarLinks = [
   { href: '/admin/clients', label: 'Clients', icon: UserCheck },
   { href: '/admin/projects', label: 'Projets', icon: Briefcase },
   { href: '/admin/agenda', label: 'Agenda', icon: CalendarDays },
+  { href: '/admin/plans', label: 'Faire un plan', icon: Ruler },
   { href: '/admin/catalog', label: 'Catalogue', icon: Package },
   { href: '/admin/portfolio', label: 'Portfolio', icon: ImageIcon },
   { href: '/admin/social', label: 'Réseaux Sociaux', icon: Share2 },
