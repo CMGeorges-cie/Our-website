@@ -46,6 +46,7 @@ import MProfile from "@/mobile/pages/MProfile";
 import MMore from "@/mobile/pages/MMore";
 import MAgenda from "@/mobile/pages/MAgenda";
 import AdminAgenda from "@/pages/admin/AdminAgenda";
+import AdminPlans from "@/pages/admin/AdminPlans";
 import SoumissionPage from "@/pages/SoumissionPage";
 import ContactPage from "@/pages/ContactPage";
 import FAQPage from "@/pages/FAQPage";
@@ -265,6 +266,7 @@ function App() {
               <Route path="/admin/profile" element={<AdminProfile />} />
               <Route path="/admin/site-settings" element={<AdminSiteSettings />} />
               <Route path="/admin/agenda" element={<AdminAgenda />} />
+              <Route path="/admin/plans" element={<AdminPlans />} />
             </Route>
 
             {/* Mobile management PWA */}
