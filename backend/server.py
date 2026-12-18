@@ -2780,6 +2780,8 @@ v1_router.include_router(
 v1_router.include_router(build_site_settings_router(db, require_admin))
 v1_router.include_router(build_test_data_router(db, require_admin, create_audit_log))
 v1_router.include_router(build_agenda_router(db, get_current_user, create_notification))
+from routers.plans import build_plans_router  # noqa: E402
+v1_router.include_router(build_plans_router(db, get_current_user))
 api_router.include_router(v1_router)
 api_router.include_router(v2_router)
 
