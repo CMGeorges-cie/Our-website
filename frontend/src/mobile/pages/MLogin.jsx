@@ -18,6 +18,8 @@ export default function MLogin() {
   const [challenge, setChallenge] = useState(null);
   const [otp, setOtp] = useState('');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [info, setInfo] = useState('');
 
   const finish = (d) => {
     setAuthData(d.access_token, d.user);
@@ -28,6 +30,8 @@ export default function MLogin() {
   const submit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setError('');
+    setInfo('');
     try {
       if (challenge) {
         finish((await authApi.loginVerify2FA(challenge.challenge_token, otp)).data);
@@ -35,11 +39,15 @@ export default function MLogin() {
         const d = (await authApi.loginChallenge(email, password)).data;
         if (d.challenge_required) {
           setChallenge(d);
-          toast.info(d.method === 'email' ? 'Code envoyé par courriel' : 'Entrez le code de votre application');
+          const msg = d.method === 'email' ? 'Code envoyé par courriel' : 'Entrez le code de votre application';
+          setInfo(msg);
+          toast.info(msg);
         } else finish(d);
       }
     } catch (err) {
-      toast.error(errMsg(err, challenge ? 'Code invalide' : 'Identifiants invalides'));
+      const msg = errMsg(err, challenge ? 'Code invalide' : 'Identifiants invalides');
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -77,9 +85,19 @@ export default function MLogin() {
               </div>
               <input data-testid="m-login-otp" inputMode="numeric" autoComplete="one-time-code" maxLength={6} required autoFocus
                 className={`${inputCls} text-center text-2xl tracking-[0.5em] h-14 font-mono`} value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))} />
-              <button type="button" data-testid="m-login-2fa-cancel" onClick={() => { setChallenge(null); setOtp(''); }} className="text-xs text-slate-400 underline">
+              <button type="button" data-testid="m-login-2fa-cancel" onClick={() => { setChallenge(null); setOtp(''); setError(''); setInfo(''); }} className="text-xs text-slate-400 underline">
                 Revenir
               </button>
+            </div>
+          )}
+          {info && (
+            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200" data-testid="m-login-info" role="status">
+              {info}
+            </div>
+          )}
+          {error && (
+            <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200" data-testid="m-login-error" role="alert">
+              {error}
             </div>
           )}
           <MButton data-testid="m-login-submit" type="submit" loading={loading} className="w-full h-14">
