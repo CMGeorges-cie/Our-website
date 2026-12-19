@@ -6,7 +6,6 @@ const TITLE_MAP = [
   // Public
   { match: (p) => p === '/', title: 'Accueil' },
   { match: (p) => p === '/services', title: 'Nos services' },
-  { match: (p) => p === '/services/peinture', title: 'Peinture intérieure & extérieure' },
   { match: (p) => p === '/services/renovation', title: 'Rénovation légère' },
   { match: (p) => p === '/services/entretien', title: 'Entretien général' },
   { match: (p) => p === '/services/climatiseurs', title: 'Climatiseurs & thermopompes' },
@@ -23,6 +22,7 @@ const TITLE_MAP = [
   { match: (p) => p === '/contact', title: 'Contact' },
   { match: (p) => p === '/faq', title: 'FAQ' },
   { match: (p) => p === '/garantie', title: 'Garantie' },
+  { match: (p) => p === '/a-propos', title: 'À propos' },
   { match: (p) => p === '/confidentialite', title: 'Politique de confidentialité' },
   { match: (p) => p === '/conditions', title: 'Conditions d\u2019utilisation' },
   { match: (p) => p === '/blog', title: 'Blog' },
