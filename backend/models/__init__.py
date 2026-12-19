@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from enum import Enum
 from typing import Dict, List, Optional
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
 
 
 # ==================== ENUMS ====================
@@ -119,8 +119,11 @@ class LeadItem(LeadItemBase):
 
 class LeadBase(BaseModel):
     full_name: str
-    phone: str
-    email: EmailStr
+    # Coordonnées assouplies : un lead saisi à la main (ex. Facebook) peut
+    # n'avoir que le téléphone OU que le courriel. Le formulaire public,
+    # lui, continue d'exiger les deux (voir LeadCreate).
+    phone: str = ""
+    email: Optional[EmailStr] = None
     service_type: ServiceType
     address: str = ""
     city: str = ""
@@ -132,8 +135,36 @@ class LeadBase(BaseModel):
 
 
 class LeadCreate(LeadBase):
+    # Formulaire public : téléphone ET courriel restent obligatoires.
+    phone: str
+    email: EmailStr
     items: Optional[List[LeadItemBase]] = None
     photos: List[str] = []
+
+
+class LeadAdminCreate(BaseModel):
+    """Création manuelle d'un lead par l'admin (ex. lead Facebook).
+
+    Nom obligatoire, et téléphone OU courriel (au moins un des deux).
+    """
+
+    full_name: str
+    phone: str = ""
+    email: Optional[EmailStr] = None
+    service_type: ServiceType = ServiceType.MAINTENANCE
+    source: LeadSource = LeadSource.FACEBOOK
+    description: str = ""
+    notes: str = ""
+    address: str = ""
+    city: str = ""
+
+    @model_validator(mode="after")
+    def _phone_or_email_required(self):
+        if not (self.phone or "").strip() and not (self.email or "").strip():
+            raise ValueError(
+                "Un numéro de téléphone ou un courriel est requis (au moins un des deux)."
+            )
+        return self
 
 
 class Lead(LeadBase):
@@ -160,8 +191,10 @@ class LeadUpdate(BaseModel):
 # ==================== CLIENT MODELS ====================
 class ClientBase(BaseModel):
     full_name: str
-    email: EmailStr
-    phone: str
+    # Assoupli comme pour les leads : téléphone OU courriel suffit
+    # (validé dans ClientCreate); les deux restent acceptés.
+    email: Optional[EmailStr] = None
+    phone: str = ""
     address: str = ""
     city: str = ""
     postal_code: str = ""
@@ -173,7 +206,13 @@ class ClientBase(BaseModel):
 
 
 class ClientCreate(ClientBase):
-    pass
+    @model_validator(mode="after")
+    def _phone_or_email_required(self):
+        if not (self.phone or "").strip() and not (self.email or "").strip():
+            raise ValueError(
+                "Un numéro de téléphone ou un courriel est requis (au moins un des deux)."
+            )
+        return self
 
 
 class Client(ClientBase):
