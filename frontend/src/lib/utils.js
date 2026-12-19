@@ -55,7 +55,7 @@ export function getStatusLabel(status) {
 // Get service type label in French
 export function getServiceLabel(type) {
   const labels = {
-    manual: 'Peinture & Réno',
+    manual: 'Rénovation & Entretien',
     furniture: 'Mobilier',
     entretien: 'Entretien',
   };
