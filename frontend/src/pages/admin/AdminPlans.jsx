@@ -693,6 +693,7 @@ export default function AdminPlans() {
   };
 
   const removePlan = async (p) => {
+    if (!window.confirm(`Supprimer le plan « ${p.name || 'Sans nom'} » ? Cette action est irréversible.`)) return;
     try {
       await adminApi.deletePlan(p.id);
       toast.success('Plan supprimé');
@@ -1037,6 +1038,23 @@ export default function AdminPlans() {
   // ---------- Porte : dessin SVG (partagé aperçu écran + fiche PDF) ----------
   const renderDoorSvg = () => {
     if (!svg) return null;
+    // Étiquette de poignée : placée à l'intérieur de la porte, du côté libre
+    // (à gauche de la poignée si elle est à droite, et inversement), pour ne
+    // jamais toucher le bord de la porte ni la ligne de cote de la hauteur.
+    // Si la porte est trop étroite, repli sous la poignée, centrée mais
+    // bornée à l'intérieur de la porte.
+    const handleLabel = `Poignée ${formatMeasure(calc.handleBottom)} du bas`;
+    const handleLabelW = handleLabel.length * 6.9;
+    const handleOnRight = svg.handleX > svg.x0 + svg.dw / 2;
+    let handleLabelX; let handleLabelAnchor; let handleLabelY;
+    if (handleOnRight && svg.handleX - 16 - handleLabelW >= svg.x0 + 8) {
+      handleLabelX = svg.handleX - 16; handleLabelAnchor = 'end'; handleLabelY = svg.handleY + 4;
+    } else if (!handleOnRight && svg.handleX + 16 + handleLabelW <= svg.x0 + svg.dw - 8) {
+      handleLabelX = svg.handleX + 16; handleLabelAnchor = 'start'; handleLabelY = svg.handleY + 4;
+    } else {
+      handleLabelX = Math.min(Math.max(svg.handleX, svg.x0 + handleLabelW / 2 + 6), svg.x0 + svg.dw - handleLabelW / 2 - 6);
+      handleLabelAnchor = 'middle'; handleLabelY = svg.handleY + 30;
+    }
     return (
         <svg viewBox={`0 0 ${svg.VB_W} ${svg.VB_H}`} className="w-full h-auto" role="img" aria-label="Aperçu du plan de porte à l'échelle">
           <line x1={svg.x0} y1={svg.y0 - 28} x2={svg.x0 + svg.dw} y2={svg.y0 - 28} stroke="#111" strokeWidth="1.5" />
@@ -1061,7 +1079,7 @@ export default function AdminPlans() {
           })}
           <circle cx={svg.handleX} cy={svg.handleY} r="9" fill="#fff" stroke="#111" strokeWidth="2.5" />
           <circle cx={svg.handleX} cy={svg.handleY} r="2.5" fill="#111" />
-          <text x={svg.handleX} y={svg.handleY + 30} textAnchor="middle" fontSize="12.5" fill="#111">{`Poignée ${formatMeasure(calc.handleBottom)} du bas`}</text>
+          <text x={handleLabelX} y={handleLabelY} textAnchor={handleLabelAnchor} fontSize="12.5" fill="#111">{handleLabel}</text>
           {form.notes ? <text x={svg.VB_W / 2} y={svg.VB_H - 12} textAnchor="middle" fontSize="12" fill="#555">{form.notes}</text> : null}
         </svg>
     );

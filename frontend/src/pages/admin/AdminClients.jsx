@@ -52,10 +52,10 @@ export default function AdminClients() {
   const openDelete = (client) => { setSelectedClient(client); setShowDelete(true); };
 
   const handleCreate = async () => {
-    if (!form.full_name || !form.email || !form.phone) { toast.error('Nom, email et téléphone requis'); return; }
+    if (!form.full_name || (!form.email && !form.phone)) { toast.error('Nom requis, et téléphone ou email (au moins un des deux)'); return; }
     setSaving(true);
     try {
-      await adminApi.createClient(form);
+      await adminApi.createClient({ ...form, email: form.email || null });
       toast.success('Client créé avec succès');
       setShowCreate(false);
       fetchClients();
@@ -65,10 +65,10 @@ export default function AdminClients() {
   };
 
   const handleEdit = async () => {
-    if (!form.full_name || !form.email || !form.phone) { toast.error('Nom, email et téléphone requis'); return; }
+    if (!form.full_name || (!form.email && !form.phone)) { toast.error('Nom requis, et téléphone ou email (au moins un des deux)'); return; }
     setSaving(true);
     try {
-      await adminApi.updateClient(selectedClient.id, form);
+      await adminApi.updateClient(selectedClient.id, { ...form, email: form.email || null });
       toast.success('Client mis à jour');
       setShowEdit(false);
       fetchClients();

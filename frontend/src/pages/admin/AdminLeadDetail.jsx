@@ -520,18 +520,26 @@ export default function AdminLeadDetail() {
                   <Mail className="h-5 w-5 text-gray-400 mt-0.5" />
                   <div>
                     <p className="text-sm text-gray-500">Courriel</p>
-                    <a href={`mailto:${lead.email}`} className="text-[#1a365d] hover:underline">
-                      {lead.email}
-                    </a>
+                    {lead.email ? (
+                      <a href={`mailto:${lead.email}`} className="text-[#1a365d] hover:underline">
+                        {lead.email}
+                      </a>
+                    ) : (
+                      <p className="text-gray-400">Non fourni</p>
+                    )}
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Phone className="h-5 w-5 text-gray-400 mt-0.5" />
                   <div>
                     <p className="text-sm text-gray-500">Téléphone</p>
-                    <a href={`tel:${lead.phone}`} className="text-[#1a365d] hover:underline">
-                      {lead.phone}
-                    </a>
+                    {lead.phone ? (
+                      <a href={`tel:${lead.phone}`} className="text-[#1a365d] hover:underline">
+                        {lead.phone}
+                      </a>
+                    ) : (
+                      <p className="text-gray-400">Non fourni</p>
+                    )}
                   </div>
                 </div>
                 <div className="flex items-start gap-3">

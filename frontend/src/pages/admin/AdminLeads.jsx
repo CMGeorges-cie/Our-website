@@ -3,6 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { adminApi } from '@/lib/api';
@@ -19,7 +21,8 @@ import {
   Eye,
   Phone,
   Mail,
-  Trash2
+  Trash2,
+  Plus
 } from 'lucide-react';
 
 const statusOptions = [
@@ -40,6 +43,26 @@ const serviceOptions = [
   { value: 'hvac', label: 'Climatisation' },
 ];
 
+const sourceOptions = [
+  { value: 'facebook', label: 'Facebook' },
+  { value: 'instagram', label: 'Instagram' },
+  { value: 'google', label: 'Google' },
+  { value: 'referral', label: 'Référence' },
+  { value: 'website', label: 'Site web' },
+  { value: 'other', label: 'Autre' },
+];
+
+const emptyLeadForm = {
+  full_name: '',
+  phone: '',
+  email: '',
+  source: 'facebook',
+  service_type: 'maintenance',
+  city: '',
+  description: '',
+  notes: '',
+};
+
 export default function AdminLeads() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [leads, setLeads] = useState([]);
@@ -50,6 +73,10 @@ export default function AdminLeads() {
   const [showDelete, setShowDelete] = useState(false);
   const [selectedLead, setSelectedLead] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [showCreate, setShowCreate] = useState(false);
+  const [leadForm, setLeadForm] = useState(emptyLeadForm);
+  const [creating, setCreating] = useState(false);
+  const [formError, setFormError] = useState('');
 
   const fetchLeads = async () => {
     try {
@@ -79,13 +106,36 @@ export default function AdminLeads() {
     } finally { setDeleting(false); }
   };
 
+  const handleCreate = async () => {
+    if (!leadForm.full_name.trim()) { setFormError('Le nom est requis.'); return; }
+    if (!leadForm.phone.trim() && !leadForm.email.trim()) {
+      setFormError('Un numéro de téléphone ou un courriel est requis (au moins un des deux).');
+      return;
+    }
+    setFormError('');
+    setCreating(true);
+    try {
+      await adminApi.createLeadAdmin({
+        ...leadForm,
+        email: leadForm.email.trim() || null,
+        phone: leadForm.phone.trim(),
+      });
+      toast.success('Lead créé');
+      setShowCreate(false);
+      setLeadForm(emptyLeadForm);
+      fetchLeads();
+    } catch (e) {
+      setFormError(e?.response?.data?.detail || 'Erreur lors de la création du lead');
+    } finally { setCreating(false); }
+  };
+
   const filteredLeads = leads.filter(lead => {
     if (!searchTerm) return true;
     const search = searchTerm.toLowerCase();
     return (
-      lead.full_name.toLowerCase().includes(search) ||
-      lead.email.toLowerCase().includes(search) ||
-      lead.phone.includes(search) ||
+      (lead.full_name || '').toLowerCase().includes(search) ||
+      (lead.email || '').toLowerCase().includes(search) ||
+      (lead.phone || '').includes(search) ||
       lead.city?.toLowerCase().includes(search)
     );
   });
@@ -108,6 +158,10 @@ export default function AdminLeads() {
           <h1 className="text-2xl font-bold text-white font-['Outfit']">Leads</h1>
           <p className="text-gray-500">Gérez vos demandes de soumission</p>
         </div>
+        <Button onClick={() => { setLeadForm(emptyLeadForm); setFormError(''); setShowCreate(true); }} className="bg-gold-500 hover:bg-gold-600 text-black font-semibold" data-testid="new-lead-btn">
+          <Plus className="h-4 w-4 mr-2" />
+          Nouveau lead
+        </Button>
       </div>
 
       {/* Filters */}
@@ -187,14 +241,21 @@ export default function AdminLeads() {
                         <div>
                           <p className="font-medium text-white">{lead.full_name}</p>
                           <div className="flex items-center gap-4 mt-1 text-xs text-gray-400">
-                            <span className="flex items-center gap-1">
-                              <Mail className="h-3 w-3 text-gold-500" />
-                              {lead.email}
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <Phone className="h-3 w-3 text-gold-500" />
-                              {lead.phone}
-                            </span>
+                            {lead.email && (
+                              <span className="flex items-center gap-1">
+                                <Mail className="h-3 w-3 text-gold-500" />
+                                {lead.email}
+                              </span>
+                            )}
+                            {lead.phone && (
+                              <span className="flex items-center gap-1">
+                                <Phone className="h-3 w-3 text-gold-500" />
+                                {lead.phone}
+                              </span>
+                            )}
+                            {!lead.email && !lead.phone && (
+                              <span className="text-gray-500">Aucune coordonnée</span>
+                            )}
                           </div>
                         </div>
                       </td>
@@ -242,6 +303,81 @@ export default function AdminLeads() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Create Lead Modal */}
+      <Dialog open={showCreate} onOpenChange={setShowCreate}>
+        <DialogContent className="bg-gray-900 border-gray-800 text-white max-w-lg">
+          <DialogHeader><DialogTitle className="text-gold-500">Nouveau lead</DialogTitle></DialogHeader>
+          <div className="space-y-4">
+            <p className="text-xs text-gray-400">Nom obligatoire, et téléphone OU courriel (au moins un des deux). Pensé pour les leads Facebook et les contacts reçus à la main.</p>
+            <div>
+              <Label className="text-gray-300">Nom complet *</Label>
+              <Input value={leadForm.full_name} onChange={(e) => setLeadForm({ ...leadForm, full_name: e.target.value })} className="bg-gray-800 border-gray-700 text-white mt-1" data-testid="lead-form-name" />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <Label className="text-gray-300">Téléphone</Label>
+                <Input value={leadForm.phone} onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })} className="bg-gray-800 border-gray-700 text-white mt-1" data-testid="lead-form-phone" />
+              </div>
+              <div>
+                <Label className="text-gray-300">Courriel</Label>
+                <Input type="email" value={leadForm.email} onChange={(e) => setLeadForm({ ...leadForm, email: e.target.value })} className="bg-gray-800 border-gray-700 text-white mt-1" data-testid="lead-form-email" />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <Label className="text-gray-300">Source</Label>
+                <Select value={leadForm.source} onValueChange={(v) => setLeadForm({ ...leadForm, source: v })}>
+                  <SelectTrigger className="w-full bg-gray-800 border-gray-700 text-white mt-1" data-testid="lead-form-source">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-gray-800 border-gray-700">
+                    {sourceOptions.map(opt => (
+                      <SelectItem key={opt.value} value={opt.value} className="text-white hover:bg-gray-700">{opt.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label className="text-gray-300">Service</Label>
+                <Select value={leadForm.service_type} onValueChange={(v) => setLeadForm({ ...leadForm, service_type: v })}>
+                  <SelectTrigger className="w-full bg-gray-800 border-gray-700 text-white mt-1" data-testid="lead-form-service">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-gray-800 border-gray-700">
+                    {serviceOptions.filter(o => o.value !== 'all').map(opt => (
+                      <SelectItem key={opt.value} value={opt.value} className="text-white hover:bg-gray-700">{opt.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <div>
+              <Label className="text-gray-300">Ville</Label>
+              <Input value={leadForm.city} onChange={(e) => setLeadForm({ ...leadForm, city: e.target.value })} className="bg-gray-800 border-gray-700 text-white mt-1" data-testid="lead-form-city" />
+            </div>
+            <div>
+              <Label className="text-gray-300">Message / demande</Label>
+              <Textarea value={leadForm.description} onChange={(e) => setLeadForm({ ...leadForm, description: e.target.value })} className="bg-gray-800 border-gray-700 text-white mt-1" rows={3} data-testid="lead-form-description" />
+            </div>
+            <div>
+              <Label className="text-gray-300">Notes internes</Label>
+              <Textarea value={leadForm.notes} onChange={(e) => setLeadForm({ ...leadForm, notes: e.target.value })} className="bg-gray-800 border-gray-700 text-white mt-1" rows={2} data-testid="lead-form-notes" />
+            </div>
+            {formError && (
+              <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200" role="alert" data-testid="lead-form-error">
+                {formError}
+              </div>
+            )}
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowCreate(false)} className="border-gray-700 text-gray-400">Annuler</Button>
+            <Button onClick={handleCreate} disabled={creating} className="bg-gold-500 hover:bg-gold-600 text-black font-semibold" data-testid="confirm-create-lead">
+              {creating ? 'Création...' : 'Créer le lead'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* Delete Lead Modal */}
       <Dialog open={showDelete} onOpenChange={setShowDelete}>
