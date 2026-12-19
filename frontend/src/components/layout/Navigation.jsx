@@ -8,6 +8,7 @@ const navLinks = [
   { href: '/', label: 'Accueil' },
   { href: '/services', label: 'Services' },
   { href: '/portfolio', label: 'Portfolio' },
+  { href: '/a-propos', label: 'À propos' },
   { href: '/blog', label: 'Blog' },
   { href: '/faq', label: 'FAQ' },
   { href: '/contact', label: 'Contact' },
