@@ -33,7 +33,7 @@ const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const RECAPTCHA_SITE_KEY = process.env.REACT_APP_RECAPTCHA_SITE_KEY;
 
 const serviceTypes = [
-  { value: 'manual', label: 'Peinture & Rénovation', icon: Paintbrush },
+  { value: 'manual', label: 'Rénovation & Entretien', icon: Paintbrush },
   { value: 'murs-accent', label: 'Mur Accent — Cheminée & TV', icon: Flame },
   { value: 'furniture', label: 'Mobilier, TV & installation au mur', icon: Sofa },
   { value: 'maintenance', label: 'Entretien & réparations', icon: WrenchIcon },

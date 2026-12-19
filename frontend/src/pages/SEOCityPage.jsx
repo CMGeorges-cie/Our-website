@@ -10,13 +10,13 @@ const cityData = {
   'montreal': {
     name: 'Montréal',
     region: 'Île de Montréal',
-    description: 'Services professionnels de peinture, rénovation, assemblage mobilier et développement web dans tout Montréal.',
+    description: 'Services professionnels de rénovation, assemblage mobilier et développement web dans tout Montréal.',
     neighborhoods: ['Plateau Mont-Royal', 'Rosemont', 'Villeray', 'Ahuntsic', 'Côte-des-Neiges', 'NDG', 'Verdun', 'Hochelaga', 'Centre-ville']
   },
   'longueuil': {
     name: 'Longueuil',
     region: 'Rive-Sud',
-    description: 'Votre partenaire de confiance pour la peinture, assemblage IKEA et services tech à Longueuil et environs.',
+    description: 'Votre partenaire de confiance pour la rénovation, l\'assemblage IKEA et les services tech à Longueuil et environs.',
     neighborhoods: ['Vieux-Longueuil', 'Saint-Hubert', 'Greenfield Park', 'LeMoyne']
   },
   'brossard': {
@@ -28,7 +28,7 @@ const cityData = {
   'laval': {
     name: 'Laval',
     region: 'Laval',
-    description: 'Déco Touché dessert toute l\'île de Laval pour vos projets de peinture, meubles et tech.',
+    description: 'Déco Touché dessert toute l\'île de Laval pour vos projets de rénovation, meubles et tech.',
     neighborhoods: ['Chomedey', 'Vimont', 'Sainte-Dorothée', 'Duvernay', 'Pont-Viau']
   },
   'ville-saint-laurent': {
@@ -40,8 +40,8 @@ const cityData = {
 };
 
 const services = [
-  { name: 'Peinture intérieure', icon: '🎨', desc: 'Murs, plafonds, boiseries' },
-  { name: 'Peinture extérieure', icon: '🏠', desc: 'Balcons, clôtures, portes' },
+  { name: 'Rénovation légère', icon: '🔨', desc: 'Planchers, moulures, réparations' },
+  { name: 'Entretien général', icon: '🧰', desc: 'Petits travaux et entretien régulier' },
   { name: 'Assemblage IKEA', icon: '🛋️', desc: 'Tous les meubles IKEA' },
   { name: 'Assemblage JYSK', icon: '🛏️', desc: 'Lits, commodes, bureaux' },
   { name: 'Installation TV', icon: '📺', desc: 'Fixation murale sécuritaire' },
@@ -53,7 +53,7 @@ export default function SEOCityPage({ city: propCity }) {
   const cityKey = propCity || paramCity || 'montreal';
   const data = cityData[cityKey] || cityData['montreal'];
   
-  const pageTitle = data ? "Services Déco Touché à " + data.name + " | Peinture, Mobilier, Tech" : "Déco Touché";
+  const pageTitle = data ? "Services Déco Touché à " + data.name + " | Rénovation, Mobilier, Tech" : "Déco Touché";
   const pageDescription = data?.description || '';
 
   // Set document title - must be before any conditional return

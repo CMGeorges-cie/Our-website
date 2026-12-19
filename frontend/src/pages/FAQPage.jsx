@@ -26,16 +26,16 @@ export default function FAQPage() {
       category: "Déco Touché (Services manuels)",
       questions: [
         {
-          q: "Quels types de peinture offrez-vous?",
-          a: "Nous offrons la peinture intérieure et extérieure, incluant murs, plafonds, boiseries et portes. Nous utilisons des peintures de qualité professionnelle."
+          q: "Quels types de travaux faites-vous?",
+          a: "Rénovation légère, entretien général et installations : pose de planchers, moulures et plinthes, assemblage et installation de mobilier, TV murale, murs d'accent et petites réparations courantes."
         },
         {
-          q: "Fournissez-vous la peinture et le matériel?",
-          a: "Oui, nous pouvons fournir la peinture et tout le matériel nécessaire. Vous pouvez aussi fournir votre propre peinture si vous le préférez."
+          q: "Fournissez-vous le matériel?",
+          a: "Oui, nous pouvons fournir le matériel nécessaire aux travaux. Vous pouvez aussi fournir vos propres matériaux si vous le préférez."
         },
         {
-          q: "Combien de temps prend la peinture d'un appartement?",
-          a: "En moyenne, un 4½ prend 2-3 jours, un 5½ prend 3-4 jours. Cela dépend de l'état des murs et des travaux préparatoires nécessaires."
+          q: "Comment se déroule un premier rendez-vous?",
+          a: "On regarde le travail sur place, on prend les mesures, puis vous recevez une soumission écrite et détaillée avant de commencer. Aucun frais caché."
         }
       ]
     },
@@ -61,7 +61,7 @@ export default function FAQPage() {
       ]
     },
     {
-      category: "Peinture & Rénovation",
+      category: "Services Web & Tech",
       questions: [
         {
           q: "Quels types de sites web créez-vous?",
@@ -100,7 +100,7 @@ export default function FAQPage() {
     <div className="min-h-screen" data-testid="faq-page">
       <Helmet>
         <title>FAQ - Questions Fréquentes | Déco Touché Montréal</title>
-        <meta name="description" content="Trouvez les réponses à vos questions sur nos services de peinture, assemblage mobilier et développement web à Montréal et Rive-Sud." />
+        <meta name="description" content="Trouvez les réponses à vos questions sur nos services de rénovation, assemblage mobilier et développement web à Montréal et Rive-Sud." />
       </Helmet>
 
       {/* Header */}

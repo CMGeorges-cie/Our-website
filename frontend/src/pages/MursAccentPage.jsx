@@ -36,7 +36,7 @@ const MODELS = [
       'Support TV mural + câblage dissimulé dans le mur',
       'Tablette de présentation (optionnelle)',
       'Main-d\'œuvre + nettoyage du chantier',
-      'Garantie 1 an main-d\'œuvre + garantie fabricant cheminée',
+      'Garantie main-d\'œuvre écrite sur la soumission + garantie fabricant cheminée',
     ],
   },
   {
@@ -52,12 +52,12 @@ const MODELS = [
     btnClass: 'bg-[#D4A017] hover:bg-[#b88a13] text-[#0A0C14]',
     included: [
       'Mesure, plan de pose et palette de couleurs',
-      'Mur texturé peinture haut de gamme Benjamin Moore',
+      'Mur texturé, fini haut de gamme Benjamin Moore',
       'Moulures décoratives sur mesure + tablette de foyer',
       'Cheminée électrique encastrée 50" certifiée CSA',
       'Support TV mural + câblage dissimulé',
       'Pose, finition et nettoyage',
-      'Garantie 1 an main-d\'œuvre + garantie fabricant cheminée',
+      'Garantie main-d\'œuvre écrite sur la soumission + garantie fabricant cheminée',
     ],
   },
   {
@@ -79,7 +79,7 @@ const MODELS = [
       'Ruban LED intégré avec gradateur',
       'Support TV mural haute charge + câblage 100% caché',
       'Main-d\'œuvre + finition + nettoyage',
-      'Garantie 2 ans main-d\'œuvre + garantie fabricant',
+      'Garantie main-d\'œuvre écrite sur la soumission + garantie fabricant',
     ],
   },
   {
@@ -100,14 +100,14 @@ const MODELS = [
       'Support TV mural + câblage dissimulé',
       'Tablette de foyer en bois massif ou pierre',
       'Pose, jointoyage et nettoyage',
-      'Garantie 1 an main-d\'œuvre + garantie fabricant cheminée',
+      'Garantie main-d\'œuvre écrite sur la soumission + garantie fabricant cheminée',
     ],
   },
 ];
 
 const FINISHES = [
   { name: 'Rainuré Noir', desc: 'MDF rainuré teinté noir mat. Le look moderne le plus tendance.', model: 'MOD-A', img: '/portfolio/murs/mod-a-noir-rainure.jpg' },
-  { name: 'Blanc Texturé', desc: 'Peinture mate blanc cassé avec moulures décoratives en relief.', model: 'MOD-B', img: '/portfolio/murs/mod-b-blanc-classique.jpg' },
+  { name: 'Blanc Texturé', desc: 'Fini mat blanc cassé avec moulures décoratives en relief.', model: 'MOD-B', img: '/portfolio/murs/mod-b-blanc-classique.jpg' },
   { name: 'Béton Ciré', desc: 'Enduit microtopping effet béton lissé. Industriel et sophistiqué.', model: 'MOD-C', img: '/portfolio/murs/mod-c-beton-industriel.jpg' },
   { name: 'Pierre Empilée', desc: 'Ledgestone reconstituée légère. Ambiance chalet luxe ou manoir.', model: 'MOD-D', img: '/portfolio/murs/mod-d-pierre-naturelle.jpg' },
   { name: 'Porcelaine Marbre', desc: 'Carreaux 24×48" effet marbre. Élégance intemporelle.', model: 'Sur demande', img: '/portfolio/murs/finish-marble.jpg' },
@@ -123,7 +123,7 @@ const PROCESS = [
 ];
 
 const GUARANTEES = [
-  { icon: ShieldCheck, title: 'Garantie main-d\'œuvre 1 an', desc: 'Tout défaut d\'exécution est corrigé gratuitement dans les 12 mois suivant la livraison.' },
+  { icon: ShieldCheck, title: 'Garantie main-d\'œuvre écrite', desc: 'Tout défaut d\'exécution est corrigé gratuitement selon les modalités détaillées par écrit sur votre soumission.' },
   { icon: Flame, title: 'Cheminée certifiée CSA', desc: 'Tous nos appareils sont homologués aux normes canadiennes de sécurité. Garantie fabricant incluse.' },
   { icon: FileCheck, title: 'Contrat écrit', desc: 'Prix fixe, délai fixe, inclusions détaillées. Aucune surprise après la signature.' },
   { icon: CreditCard, title: 'Paiement par étapes', desc: 'Paiement échelonné selon les modalités affichées ci-dessus : le solde seulement quand vous êtes satisfait.' },
@@ -181,7 +181,7 @@ export default function MursAccentPage() {
               <Stat icon={Home} value="4" label="Familles de modèles" />
               <Stat icon={Calendar} value="1–2" label="Weekends d'exécution" />
               <Stat icon={DollarSign} value={fromPriceLabel(catalog, ['accent_walls']).replace('À partir de ', '')} label={fromPriceLabel(catalog, ['accent_walls']).startsWith('À partir') ? 'À partir de' : 'Prix'} />
-              <Stat icon={ShieldCheck} value="1 an" label="Garantie main-d'œuvre" />
+              <Stat icon={ShieldCheck} value="Par écrit" label="Garantie main-d'œuvre" />
             </div>
 
             <div className="flex flex-wrap gap-3">

@@ -8,7 +8,7 @@ export default function GarantiePage() {
     <div className="min-h-screen" data-testid="garantie-page">
       <Helmet>
         <title>Garantie de Service | Déco Touché Montréal</title>
-        <meta name="description" content="Découvrez notre garantie de satisfaction sur tous nos services de peinture, assemblage mobilier et développement web à Montréal." />
+        <meta name="description" content="Découvrez notre garantie de satisfaction sur tous nos services de rénovation, assemblage mobilier et entretien à Montréal." />
       </Helmet>
 
       {/* Header */}
@@ -61,7 +61,7 @@ export default function GarantiePage() {
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
                   <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
-                  <span className="text-gray-600 text-sm">Garantie 1 an sur la main-d'œuvre</span>
+                  <span className="text-gray-600 text-sm">Garantie sur la main-d'œuvre, détaillée par écrit sur votre soumission</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />

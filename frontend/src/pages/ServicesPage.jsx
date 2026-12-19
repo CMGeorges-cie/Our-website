@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Paintbrush, Hammer, Wrench, Sofa, ArrowRight, CheckCircle, Flame, Snowflake, Sparkles, KeyRound } from 'lucide-react';
+import { Hammer, Wrench, Sofa, ArrowRight, CheckCircle, Flame, Snowflake, Sparkles, KeyRound } from 'lucide-react';
 import { CatalogFromPrice } from '@/components/public/CatalogPricing';
 
 const services = [
@@ -14,15 +14,6 @@ const services = [
     features: ['Cheminée électrique CSA', 'Support TV mural', 'Panneaux sur mesure', '4 modèles disponibles'],
     categories: ['accent_walls'],
     highlight: true,
-  },
-  {
-    icon: Paintbrush,
-    title: 'Peinture intérieure & extérieure',
-    description: 'Transformez vos espaces avec une peinture professionnelle. Murs, plafonds, boiseries, façades extérieures.',
-    href: '/services/peinture',
-    image: 'https://images.unsplash.com/photo-1768839725085-829e6ac7ac26?w=600',
-    features: ['Murs & plafonds', 'Façades extérieures', 'Boiseries & moulures', 'Retouches'],
-    categories: ['painting'],
   },
   {
     icon: Hammer,
@@ -95,7 +86,7 @@ export default function ServicesPage() {
             Services professionnels <span className="text-[#d4af37]">Déco Touché</span>
           </h1>
           <p className="text-white/70 max-w-2xl mx-auto">
-            Peinture, rénovation, entretien et installation de mobilier.
+            Rénovation, entretien et installation de mobilier.
             Des résultats impeccables pour votre propriété à Montréal et la Rive-Sud.
             Des options pour tous les budgets : assemblage dès 65 $, nettoyage de thermopompe à 189 $ l'unité, paniers déco tout inclus dès 429 $.
           </p>

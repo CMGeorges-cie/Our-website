@@ -9,7 +9,7 @@ export default function TermsPage() {
     <div className="min-h-screen" data-testid="terms-page">
       <Helmet>
         <title>Conditions Générales | Déco Touché</title>
-        <meta name="description" content="Conditions générales de service de Déco Touché pour les services de rénovation, peinture et entretien." />
+        <meta name="description" content="Conditions générales de service de Déco Touché pour les services de rénovation et d'entretien." />
       </Helmet>
 
       {/* Header */}
@@ -38,7 +38,7 @@ export default function TermsPage() {
               <h2 className="text-2xl font-bold text-[#1a365d] mb-4 font-['Outfit']">2. Description des Services</h2>
               <p className="text-gray-600 mb-4">Déco Touché offre trois catégories de services:</p>
               <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                <li><strong>Déco Touché:</strong> Peinture, rénovation légère, entretien, installation TV murale</li>
+                <li><strong>Déco Touché:</strong> Rénovation légère, entretien, installation TV murale</li>
                 <li><strong>Mobilier:</strong> Assemblage, livraison et installation de meubles (IKEA, JYSK, etc.)</li>
                 <li><strong>Tech:</strong> Développement web, applications, DevOps, maintenance</li>
               </ul>
@@ -85,7 +85,7 @@ export default function TermsPage() {
                 <div>
                   <h3 className="font-semibold text-[#1a365d]">Services manuels (Déco Touché)</h3>
                   <ul className="list-disc pl-6 text-gray-600 space-y-1">
-                    <li>Garantie de 1 an sur la main-d'œuvre</li>
+                    <li>Garantie sur la main-d'œuvre, détaillée par écrit sur votre soumission</li>
                     <li>Correction gratuite des défauts signalés dans les 30 jours</li>
                     <li>Exclut l'usure normale et les dommages causés par le client</li>
                   </ul>
@@ -112,7 +112,7 @@ export default function TermsPage() {
             <div>
               <h2 className="text-2xl font-bold text-[#1a365d] mb-4 font-['Outfit']">7. Responsabilité</h2>
               <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                <li>Déco Touché est assuré pour les dommages causés lors des travaux</li>
+                <li>Déco Touché répond des dommages causés par ses travaux, selon les modalités du contrat</li>
                 <li>Notre responsabilité est limitée au montant du contrat</li>
                 <li>Le client doit signaler tout problème existant avant les travaux</li>
                 <li>Nous ne sommes pas responsables des vices cachés des meubles du fabricant</li>

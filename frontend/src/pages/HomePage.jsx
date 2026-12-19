@@ -5,7 +5,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { publicApi } from '@/lib/api';
 import { useSiteSettings, paymentTermsFor } from '@/lib/publicData';
 import { 
-  Paintbrush, 
   Wrench, 
   Hammer,
   Sofa,
@@ -25,14 +24,6 @@ import {
 import { CMGEORGES_PHONE, CMGEORGES_PHONE_LINK } from '@/lib/utils';
 
 const services = [
-  {
-    icon: Paintbrush,
-    title: 'Peinture intérieure & extérieure',
-    description: 'Transformation complète de vos espaces avec des finitions impeccables. Peinture résidentielle et commerciale.',
-    href: '/services/peinture',
-    image: 'https://images.unsplash.com/photo-1768839725085-829e6ac7ac26?w=600',
-    features: ['Murs & plafonds', 'Boiseries & moulures', 'Façades extérieures', 'Retouches & rafraîchissement']
-  },
   {
     icon: Hammer,
     title: 'Rénovation légère',
@@ -68,10 +59,10 @@ const services = [
 ];
 
 const whyChoose = [
-  { icon: BadgeCheck, title: 'Travail garanti', desc: 'Garantie de satisfaction sur tous nos travaux de peinture et rénovation.' },
+  { icon: BadgeCheck, title: 'Travail garanti', desc: 'Garantie de satisfaction sur tous nos travaux de rénovation et d\'entretien.' },
   { icon: DollarSign, title: 'Prix transparents', desc: 'Soumission gratuite et détaillée. Des options pour tous les budgets, du petit entretien dès 65 $ aux projets Signature. Aucune surprise, aucun frais caché.' },
   { icon: Clock, title: 'Respect des délais', desc: 'Nous respectons les échéanciers convenus. Votre temps est précieux.' },
-  { icon: Shield, title: 'Assuré & professionnel', desc: 'Assurance responsabilité civile active. Travail soigné et encadré.' },
+  { icon: Shield, title: 'Professionnel & encadré', desc: 'Travail soigné, soumission écrite et détaillée avant de commencer.' },
 ];
 
 
@@ -137,13 +128,13 @@ export default function HomePage() {
         <div className="container-main relative z-10">
           <div className="max-w-2xl">
             <span className="inline-block bg-[#d4af37]/20 text-[#d4af37] text-sm font-semibold px-4 py-1.5 rounded-full mb-6 border border-[#d4af37]/30">
-              Peinture & Rénovation — Montréal & Rive-Sud
+              Rénovation & Entretien — Montréal & Rive-Sud
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 font-['Outfit']" data-testid="hero-title">
               Transformez vos espaces avec <span className="text-[#d4af37]">Déco Touché</span>
             </h1>
             <p className="text-lg text-white/80 mb-8 max-w-xl">
-              Peinture intérieure et extérieure, rénovation légère et entretien professionnel. 
+              Rénovation légère, entretien et installations professionnelles. 
               Des résultats impeccables, garantis.
             </p>
             <div className="flex flex-wrap gap-4">
