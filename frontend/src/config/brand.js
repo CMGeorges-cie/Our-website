@@ -24,11 +24,11 @@ export const BRAND = {
   legalName: env('REACT_APP_BRAND_LEGAL_NAME', 'Déco Touché'),
   tagline: env(
     'REACT_APP_BRAND_TAGLINE',
-    'Peinture intérieure et extérieure, rénovation légère et entretien général.'
+    'Rénovation légère, entretien général et installations.'
   ),
   description: env(
     'REACT_APP_BRAND_DESCRIPTION',
-    'Service professionnel de peinture, rénovation légère et entretien pour Montréal et la Rive-Sud.'
+    'Service professionnel de rénovation légère, entretien et installations pour Montréal et la Rive-Sud.'
   ),
 
   // Contact
