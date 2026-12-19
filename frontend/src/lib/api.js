@@ -84,6 +84,7 @@ export const adminApi = {
   // Leads
   getLeads: (params = {}) => api.get('/admin/leads', { params }),
   getLead: (id) => api.get(`/admin/leads/${id}`),
+  createLeadAdmin: (data) => api.post('/admin/leads', data),
   updateLead: (id, data) => api.patch(`/admin/leads/${id}`, data),
   convertLeadToClient: (id) => api.post(`/admin/leads/${id}/convert-to-client`),
   
@@ -111,7 +112,7 @@ export const adminApi = {
   revokePaymentLink: (id) => api.delete(`/admin/invoices/${id}/payment-link`),
   
   // Projects
-  getProjects: (params = {}) => api.get('/admin/projects', { params }),  
+  getProjects: (params = {}) => api.get('/admin/projects', { params }),
   getProject: (id) => api.get(`/admin/projects/${id}`),
   createProject: (data) => api.post('/admin/projects', data),
   updateProject: (id, data) => api.patch(`/admin/projects/${id}`, data),
@@ -121,7 +122,7 @@ export const adminApi = {
   createAction: (data) => api.post('/admin/actions', data),
   updateAction: (id, data) => api.patch(`/admin/actions/${id}`, data),
   deleteAction: (id) => api.delete(`/admin/actions/${id}`),
-  
+
   // Plans (outil « Faire un plan »)
   getPlans: (params = {}) => api.get('/admin/plans', { params }),
   getPlan: (id) => api.get(`/admin/plans/${id}`),
