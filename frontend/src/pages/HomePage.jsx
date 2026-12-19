@@ -151,7 +151,7 @@ export default function HomePage() {
             </div>
             <div className="flex items-center gap-6 mt-8 text-white/70 text-sm">
               <span className="flex items-center gap-1"><CheckCircle className="h-4 w-4 text-[#d4af37]" /> Soumission gratuite</span>
-              {settings?.trust?.insured && <span className="flex items-center gap-1"><CheckCircle className="h-4 w-4 text-[#d4af37]" /> Assuré</span>}
+              {/* Pastille « Assuré » retirée tant que l'assurance n'est pas active (réglage trust.insured conservé côté admin). */}
               {terms && <span className="flex items-center gap-1" data-testid="hero-deposit"><CheckCircle className="h-4 w-4 text-[#d4af37]" /> Paiement {terms.short}</span>}
             </div>
           </div>
