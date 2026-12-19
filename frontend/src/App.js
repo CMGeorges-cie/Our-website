@@ -8,7 +8,6 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 // Pages
 import HomePage from "@/pages/HomePage";
 import ServicesPage from "@/pages/ServicesPage";
-import PeinturePage from "@/pages/PeinturePage";
 import RenovationPage from "@/pages/RenovationPage";
 import EntretienPage from "@/pages/EntretienPage";
 import ClimatiseursPage from "@/pages/ClimatiseursPage";
@@ -53,6 +52,7 @@ import FAQPage from "@/pages/FAQPage";
 import PrivacyPage from "@/pages/PrivacyPage";
 import TermsPage from "@/pages/TermsPage";
 import GarantiePage from "@/pages/GarantiePage";
+import AboutPage from "@/pages/AboutPage";
 import SEOCityPage from "@/pages/SEOCityPage";
 import BlogPage from "@/pages/BlogPage";
 import BlogPostPage from "@/pages/BlogPostPage";
@@ -178,7 +178,6 @@ function App() {
             <Route element={<PublicLayout />}>
               <Route path="/" element={<HomePage />} />
               <Route path="/services" element={<ServicesPage />} />
-              <Route path="/services/peinture" element={<PeinturePage />} />
               <Route path="/services/renovation" element={<RenovationPage />} />
               <Route path="/services/entretien" element={<EntretienPage />} />
               <Route path="/services/climatiseurs" element={<ClimatiseursPage />} />
@@ -199,6 +198,7 @@ function App() {
               <Route path="/confidentialite" element={<PrivacyPage />} />
               <Route path="/conditions" element={<TermsPage />} />
               <Route path="/garantie" element={<GarantiePage />} />
+              <Route path="/a-propos" element={<AboutPage />} />
               
               {/* Blog */}
               <Route path="/blog" element={<BlogPage />} />
@@ -293,7 +293,7 @@ function App() {
             </Route>
           </Routes>
         </BrowserRouter>
-        <Toaster position="top-right" richColors />
+        <Toaster position="top-right" richColors mobileOffset={{ top: 'calc(env(safe-area-inset-top) + 3.5rem)', left: '1rem', right: '1rem' }} />
       </div>
     </ThemeProvider>
     </HelmetProvider>
