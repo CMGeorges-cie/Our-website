@@ -6,6 +6,7 @@ Public:
 
 Admin:
   GET    /api/v1/admin/leads
+  POST   /api/v1/admin/leads
   GET    /api/v1/admin/leads/{lead_id}
   PATCH  /api/v1/admin/leads/{lead_id}
   POST   /api/v1/admin/leads/{lead_id}/convert-to-client
@@ -25,6 +26,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from models import (
     Client,
     Lead,
+    LeadAdminCreate,
     LeadCreate,
     LeadItem,
     LeadStatus,
@@ -114,6 +116,41 @@ def build_leads_router(
         return lead
 
     # ---------------- Admin ----------------
+    @router.post("/admin/leads", response_model=Lead)
+    async def create_lead_admin(
+        lead_data: LeadAdminCreate,
+        request: Request,
+        user: dict = Depends(get_current_user),
+    ):
+        """Création manuelle d'un lead par l'admin (ex. lead Facebook).
+
+        Nom obligatoire, téléphone OU courriel (validé par le modèle).
+        Aucun courriel de confirmation n'est envoyé au client.
+        """
+        lead = Lead(
+            full_name=lead_data.full_name,
+            phone=lead_data.phone or "",
+            email=lead_data.email,
+            service_type=lead_data.service_type,
+            source=lead_data.source,
+            description=lead_data.description,
+            notes=lead_data.notes,
+            address=lead_data.address,
+            city=lead_data.city,
+        )
+        doc = lead.model_dump()
+        doc["created_at"] = doc["created_at"].isoformat()
+        await db.leads.insert_one(doc)
+        await create_audit_log(
+            "lead_created",
+            "lead",
+            lead.id,
+            user=user,
+            details={"source": lead.source, "manual": True},
+            request=request,
+        )
+        return lead
+
     @router.get("/admin/leads", response_model=List[Lead])
     async def get_leads(
         status: Optional[LeadStatus] = None,
@@ -186,10 +223,16 @@ def build_leads_router(
             if existing_client:
                 return existing_client
 
+        if not lead.get("email") and not lead.get("phone"):
+            raise HTTPException(
+                status_code=400,
+                detail="Ce lead n'a ni courriel ni téléphone : complétez ses coordonnées avant de le convertir en client.",
+            )
+
         client = Client(
             full_name=lead["full_name"],
-            email=lead["email"],
-            phone=lead["phone"],
+            email=lead.get("email"),
+            phone=lead.get("phone") or "",
             address=lead.get("address", ""),
             city=lead.get("city", ""),
             lead_id=lead_id,
