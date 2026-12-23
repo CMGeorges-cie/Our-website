@@ -94,6 +94,21 @@ export const ReviewsSection = ({ value, onChange }) => {
   );
 };
 
+export const PromoSection = ({ value, onChange }) => {
+  const v = value || { enabled: false, text: '', link: '' };
+  const set = (patch) => onChange({ ...v, ...patch });
+  return (
+    <div className="space-y-3">
+      <label className="flex items-center gap-2 text-sm text-gray-300">
+        <input type="checkbox" checked={!!v.enabled} onChange={(e) => set({ enabled: e.target.checked })} data-testid="promo-enabled" /> Afficher la bande promo en haut du site public
+      </label>
+      <Input data-testid="promo-text" className={field} value={v.text} onChange={(e) => set({ text: e.target.value })} placeholder="Texte du spécial, ex. Spécial : nettoyage de thermopompe murale dès 189 $" />
+      <Input data-testid="promo-link" className={field} value={v.link} onChange={(e) => set({ link: e.target.value })} placeholder="Lien au clic (optionnel), ex. /soumission ou /services/climatiseurs" />
+      <p className="text-xs text-gray-500">La bande apparaît en haut de toutes les pages publiques seulement si elle est activée et que le texte n'est pas vide. Décoche pour la retirer.</p>
+    </div>
+  );
+};
+
 export const TrustSection = ({ value, onChange }) => (
   <div className="space-y-3">
     <label className="flex items-center gap-2 text-sm text-gray-300">
