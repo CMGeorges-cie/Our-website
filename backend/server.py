@@ -600,6 +600,14 @@ async def create_notification(
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
     await db.notifications.insert_one(notif)
+    try:
+        import asyncio as _asyncio
+
+        from routers.push import send_push_for_notification
+
+        _asyncio.create_task(send_push_for_notification(db, title, body))
+    except Exception:
+        pass
     return notif
 
 def _notif_html(title: str, body_html: str, cta_text: str = None, cta_link: str = None) -> str:
@@ -2708,6 +2716,7 @@ from routers.quotes import build_quotes_router  # noqa: E402
 from routers.invoices import build_invoices_router  # noqa: E402
 from routers.public_payment import build_public_payment_router  # noqa: E402
 from routers.admin_projects import build_admin_projects_router  # noqa: E402
+from routers.push import build_push_router  # noqa: E402
 
 _router_deps = dict(
     db=db,
@@ -2715,6 +2724,7 @@ _router_deps = dict(
     require_admin=require_admin,
     create_audit_log=create_audit_log,
 )
+v1_router.include_router(build_push_router(**_router_deps))
 v1_router.include_router(build_blog_router(**_router_deps))
 v1_router.include_router(build_policies_router(**_router_deps))
 v1_router.include_router(build_pricing_router(**_router_deps))
