@@ -136,7 +136,7 @@ export default function ClientPortalPage() {
         <div className="container-main">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 bg-[#d4af37] rounded-lg flex items-center justify-center">
-              <span className="text-[#1a365d] text-xl font-bold">🦁</span>
+              <span className="text-[#1a365d] text-lg font-bold font-['Outfit']">DT</span>
             </div>
             <span className="text-2xl font-bold text-white font-['Outfit']">Déco Touché</span>
           </div>
