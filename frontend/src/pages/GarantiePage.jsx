@@ -1,14 +1,14 @@
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Shield, CheckCircle, ArrowRight } from 'lucide-react';
+import { Shield, CheckCircle, ArrowRight, Hammer, Sofa, Wrench } from 'lucide-react';
 
 export default function GarantiePage() {
   return (
     <div className="min-h-screen" data-testid="garantie-page">
       <Helmet>
         <title>Garantie de Service | Déco Touché Montréal</title>
-        <meta name="description" content="Découvrez notre garantie de satisfaction sur tous nos services de rénovation, assemblage mobilier et entretien à Montréal." />
+        <meta name="description" content="Si quelque chose accroche après notre départ, on revient le corriger gratuitement sous 30 jours. Voici comment fonctionne la garantie Déco Touché, à Montréal et sur la Rive-Sud." />
       </Helmet>
 
       {/* Header */}
@@ -21,7 +21,7 @@ export default function GarantiePage() {
             </h1>
           </div>
           <p className="text-white/80 max-w-2xl">
-            Votre satisfaction est notre priorité. Découvrez nos engagements de qualité.
+            Si quelque chose accroche après notre départ, on revient le corriger. Voici comment ça marche, noir sur blanc.
           </p>
         </div>
       </section>
@@ -34,11 +34,11 @@ export default function GarantiePage() {
               <CheckCircle className="h-12 w-12 text-[#d4af37]" />
             </div>
             <h2 className="text-3xl font-bold text-[#1a365d] mb-6 font-['Outfit']">
-              Garantie Satisfaction 100%
+              Satisfait, ou on revient corriger
             </h2>
             <p className="text-xl text-gray-600 mb-8">
-              Si vous n'êtes pas satisfait de notre travail, nous revenons corriger 
-              gratuitement — sans question. C'est notre engagement envers vous.
+              Vous trouvez un défaut dans notre travail? Appelez-nous dans les 30 jours et on revient
+              le corriger gratuitement. C'est écrit sur votre soumission, pas juste dit au téléphone.
             </p>
           </div>
         </div>
@@ -55,7 +55,7 @@ export default function GarantiePage() {
             {/* Déco Touché */}
             <div className="bg-white rounded-xl p-8 shadow-sm" data-testid="garantie-manual">
               <div className="w-12 h-12 rounded-lg bg-[#1a365d] flex items-center justify-center mb-6">
-                <span className="text-2xl">🎨</span>
+                <Hammer className="h-6 w-6 text-white" />
               </div>
               <h3 className="text-xl font-bold text-[#1a365d] mb-4 font-['Outfit']">Déco Touché</h3>
               <ul className="space-y-3">
@@ -81,7 +81,7 @@ export default function GarantiePage() {
             {/* Mobilier */}
             <div className="bg-white rounded-xl p-8 shadow-sm" data-testid="garantie-furniture">
               <div className="w-12 h-12 rounded-lg bg-[#E07A5F] flex items-center justify-center mb-6">
-                <span className="text-2xl">🛋️</span>
+                <Sofa className="h-6 w-6 text-white" />
               </div>
               <h3 className="text-xl font-bold text-[#1a365d] mb-4 font-['Outfit']">Mobilier</h3>
               <ul className="space-y-3">
@@ -91,7 +91,7 @@ export default function GarantiePage() {
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
-                  <span className="text-gray-600 text-sm">Ancrage mural sécuritaire certifié</span>
+                  <span className="text-gray-600 text-sm">Ancrage mural solide et sécuritaire</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
@@ -107,7 +107,7 @@ export default function GarantiePage() {
             {/* Entretien */}
             <div className="bg-white rounded-xl p-8 shadow-sm" data-testid="garantie-entretien">
               <div className="w-12 h-12 rounded-lg bg-[#007AFF] flex items-center justify-center mb-6">
-                <span className="text-2xl">🔧</span>
+                <Wrench className="h-6 w-6 text-white" />
               </div>
               <h3 className="text-xl font-bold text-[#1a365d] mb-4 font-['Outfit']">Entretien général</h3>
               <ul className="space-y-3">
@@ -117,7 +117,7 @@ export default function GarantiePage() {
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
-                  <span className="text-gray-600 text-sm">Matériaux de qualité professionnelle</span>
+                  <span className="text-gray-600 text-sm">Des matériaux faits pour durer</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
@@ -182,10 +182,10 @@ export default function GarantiePage() {
       <section className="py-16 bg-[#1a365d]">
         <div className="container-main text-center">
           <h2 className="text-3xl font-bold text-white mb-4 font-['Outfit']">
-            Prêt à travailler avec nous?
+            Un travail à faire chez vous?
           </h2>
           <p className="text-white/80 mb-8 max-w-xl mx-auto">
-            Faites confiance à une équipe qui garantit son travail.
+            Demandez votre soumission gratuite. Le prix est écrit avant de commencer, la garantie aussi.
           </p>
           <Link to="/soumission">
             <Button size="lg" className="btn-accent">
