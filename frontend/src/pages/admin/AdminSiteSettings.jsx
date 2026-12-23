@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import { Loader2, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import api from '@/lib/api';
-import { PaymentTermsSection, ReviewsSection, TrustSection } from '@/components/admin/SiteSettingsSections';
+import { PaymentTermsSection, ReviewsSection, TrustSection, PromoSection } from '@/components/admin/SiteSettingsSections';
 import { TestDataCleanup } from '@/components/admin/TestDataCleanup';
 
 const Block = ({ title, desc, children }) => (
@@ -54,12 +54,20 @@ export default function AdminSiteSettings() {
       <Block title="Avis clients & Google" desc="Copiez vos vrais avis Google et le lien de votre fiche. Laissez vide pour masquer.">
         <ReviewsSection value={s.reviews} onChange={(reviews) => setS({ ...s, reviews })} />
       </Block>
+      <Block title="Spéciaux et promotions" desc="La bande promo s'affiche en haut de toutes les pages publiques. C'est là que vont tes spéciaux (ex. thermopompe dès 189 $).">
+        <PromoSection value={s.promo} onChange={(promo) => setS({ ...s, promo })} />
+      </Block>
       <Block title="Confiance">
         <TrustSection value={s.trust} onChange={(trust) => setS({ ...s, trust })} />
       </Block>
       <Block title="Nettoyer les données de test">
         <TestDataCleanup />
       </Block>
+      <div className="flex justify-end mt-2 mb-10">
+        <Button onClick={save} disabled={saving} className="bg-gold-500 hover:bg-gold-600 text-black font-semibold" data-testid="site-settings-save-bottom">
+          {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />} Enregistrer
+        </Button>
+      </div>
     </div>
   );
 }
