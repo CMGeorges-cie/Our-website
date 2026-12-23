@@ -203,7 +203,7 @@ export default function DecorationPage() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: 'url(https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1920)'
+            backgroundImage: 'url(https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1280&q=75)'
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0d1f38]/95 via-[#1a365d]/85 to-[#1a365d]/55" />
