@@ -223,6 +223,9 @@ export const adminApi = {
   markNotificationRead: (id) => api.patch(`/admin/notifications/${id}/read`),
   markAllNotificationsRead: () => api.patch('/admin/notifications/mark-all-read'),
   deleteNotification: (id) => api.delete(`/admin/notifications/${id}`),
+  getVapidPublicKey: () => api.get('/admin/push/vapid-public-key'),
+  subscribePush: (subscription) => api.post('/admin/push/subscribe', subscription),
+  unsubscribePush: (endpoint) => api.delete('/admin/push/subscribe', { data: { endpoint } }),
 };
 
 // Blog Public API
