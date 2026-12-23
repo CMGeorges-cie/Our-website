@@ -1,4 +1,4 @@
-import { Clock } from 'lucide-react';
+import { Clock, Star } from 'lucide-react';
 import { usePublicCatalog, useSiteSettings, itemsFor, formatCatalogPrice, paymentTermsFor, fromPriceLabel } from '@/lib/publicData';
 
 export const PaymentTermsNote = ({ service, className = 'text-center text-xs text-gray-400 mt-6', prefix = '* TPS et TVQ en sus.' }) => {
@@ -13,7 +13,7 @@ export const PaymentTermsNote = ({ service, className = 'text-center text-xs tex
 
 export const CatalogPriceList = ({ categories, service, testId = 'catalog-price-list' }) => {
   const catalog = usePublicCatalog();
-  const items = itemsFor(catalog, categories);
+  const items = [...itemsFor(catalog, categories)].sort((a, b) => (b.is_featured ? 1 : 0) - (a.is_featured ? 1 : 0));
   return (
     <div data-testid={testId}>
       <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
@@ -25,11 +25,19 @@ export const CatalogPriceList = ({ categories, service, testId = 'catalog-price-
           </div>
         )}
         {items.map((it) => (
-          <div key={it.id} className="flex justify-between items-center gap-4 p-4 bg-gray-50 rounded-lg" data-testid={`catalog-item-${it.id}`}>
+          <div key={it.id} className="flex justify-between items-start gap-4 p-4 bg-gray-50 rounded-lg" data-testid={`catalog-item-${it.id}`}>
             <div className="min-w-0">
-              <p className="font-semibold text-[#1a365d] text-sm">{it.name}</p>
+              <p className="font-semibold text-[#1a365d] text-sm">{it.name}{it.is_featured && (
+                <span className="ml-2 inline-flex items-center gap-1 align-middle text-[11px] font-bold text-[#8a6d1f] bg-[#d4af37]/20 px-2 py-0.5 rounded-full"><Star className="h-3 w-3" /> Vedette</span>
+              )}</p>
               {it.estimated_duration && (
                 <p className="text-xs text-gray-400 flex items-center gap-1 mt-0.5"><Clock className="h-3 w-3" /> {it.estimated_duration}</p>
+              )}
+              {it.description && (
+                <p className="text-xs text-gray-500 mt-1.5 leading-relaxed">{it.description}</p>
+              )}
+              {Array.isArray(it.includes) && it.includes.length > 0 && (
+                <p className="text-xs text-gray-400 mt-1.5">Inclus : {it.includes.join(' · ')}</p>
               )}
             </div>
             <span className="font-extrabold text-[#1a365d] text-base text-right whitespace-nowrap">{formatCatalogPrice(it)}</span>
