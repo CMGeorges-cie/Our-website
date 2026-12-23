@@ -54,7 +54,7 @@ const settingsLinks = [
   { href: '/admin/users', label: 'Utilisateurs', icon: UserCog },
   { href: '/admin/blog', label: 'Blog', icon: BookOpen },
   { href: '/admin/discounts', label: 'Codes Promo', icon: Tag },
-  { href: '/admin/pricing', label: 'Tarification', icon: DollarSign },
+  // Tarification retirée du menu le 2026-12-23 : grille parallèle vide, aucun écran public ne la lit. Les prix se gèrent dans le Catalogue. Page et route conservées, réversible.
   { href: '/admin/policies', label: 'Politiques', icon: Shield },
   { href: '/admin/site-settings', label: 'Paramètres du site', icon: Settings2 },
 ];
