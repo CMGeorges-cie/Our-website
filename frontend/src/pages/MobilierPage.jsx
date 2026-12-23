@@ -60,7 +60,7 @@ export default function MobilierPage() {
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{ 
-            backgroundImage: 'url(https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1920)'
+            backgroundImage: 'url(https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1280&q=75)'
           }}
         />
         <div className="absolute inset-0 bg-[#1a365d]/90" />
