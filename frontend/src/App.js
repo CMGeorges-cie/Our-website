@@ -2,91 +2,91 @@ import "@/App.css";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "@/components/ui/sonner";
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 // Pages
-import HomePage from "@/pages/HomePage";
-import ServicesPage from "@/pages/ServicesPage";
-import RenovationPage from "@/pages/RenovationPage";
-import EntretienPage from "@/pages/EntretienPage";
-import ClimatiseursPage from "@/pages/ClimatiseursPage";
-import PaymentPage from "@/pages/PaymentPage";
-import PaymentSuccessPage from "@/pages/PaymentSuccessPage";
-import PaymentCancelPage from "@/pages/PaymentCancelPage";
-import PublicInvoicePaymentPage from "@/pages/PublicInvoicePaymentPage";
-import MobilierPage from "@/pages/MobilierPage";
-import DecorationPage from "@/pages/DecorationPage";
-import MursAccentPage from "@/pages/MursAccentPage";
-import PortfolioPage from "@/pages/PortfolioPage";
-import ForgotPasswordPage from "@/pages/ForgotPasswordPage";
-import ResetPasswordPage from "@/pages/ResetPasswordPage";
-import AdminProfile from "@/pages/admin/AdminProfile";
-import AdminSiteSettings from "@/pages/admin/AdminSiteSettings";
+const HomePage = lazy(() => import("@/pages/HomePage"));
+const ServicesPage = lazy(() => import("@/pages/ServicesPage"));
+const RenovationPage = lazy(() => import("@/pages/RenovationPage"));
+const EntretienPage = lazy(() => import("@/pages/EntretienPage"));
+const ClimatiseursPage = lazy(() => import("@/pages/ClimatiseursPage"));
+const PaymentPage = lazy(() => import("@/pages/PaymentPage"));
+const PaymentSuccessPage = lazy(() => import("@/pages/PaymentSuccessPage"));
+const PaymentCancelPage = lazy(() => import("@/pages/PaymentCancelPage"));
+const PublicInvoicePaymentPage = lazy(() => import("@/pages/PublicInvoicePaymentPage"));
+const MobilierPage = lazy(() => import("@/pages/MobilierPage"));
+const DecorationPage = lazy(() => import("@/pages/DecorationPage"));
+const MursAccentPage = lazy(() => import("@/pages/MursAccentPage"));
+const PortfolioPage = lazy(() => import("@/pages/PortfolioPage"));
+const ForgotPasswordPage = lazy(() => import("@/pages/ForgotPasswordPage"));
+const ResetPasswordPage = lazy(() => import("@/pages/ResetPasswordPage"));
+const AdminProfile = lazy(() => import("@/pages/admin/AdminProfile"));
+const AdminSiteSettings = lazy(() => import("@/pages/admin/AdminSiteSettings"));
 // Mobile management PWA
 import MobileLayout from "@/mobile/MobileLayout";
-import MLogin from "@/mobile/pages/MLogin";
-import MDashboard from "@/mobile/pages/MDashboard";
-import MLeads from "@/mobile/pages/MLeads";
-import MLeadDetail from "@/mobile/pages/MLeadDetail";
-import MQuoteCreate from "@/mobile/pages/MQuoteCreate";
-import MQuotes from "@/mobile/pages/MQuotes";
-import MQuoteDetail from "@/mobile/pages/MQuoteDetail";
-import MClients from "@/mobile/pages/MClients";
-import MClientDetail from "@/mobile/pages/MClientDetail";
-import MProjects from "@/mobile/pages/MProjects";
-import MProjectDetail from "@/mobile/pages/MProjectDetail";
-import MInvoices from "@/mobile/pages/MInvoices";
-import MInvoiceCreate from "@/mobile/pages/MInvoiceCreate";
-import MInvoiceDetail from "@/mobile/pages/MInvoiceDetail";
-import MRevenue from "@/mobile/pages/MRevenue";
-import MNotifications from "@/mobile/pages/MNotifications";
-import MProfile from "@/mobile/pages/MProfile";
-import MMore from "@/mobile/pages/MMore";
-import MAgenda from "@/mobile/pages/MAgenda";
-import AdminAgenda from "@/pages/admin/AdminAgenda";
-import AdminPlans from "@/pages/admin/AdminPlans";
-import SoumissionPage from "@/pages/SoumissionPage";
-import ContactPage from "@/pages/ContactPage";
-import FAQPage from "@/pages/FAQPage";
-import PrivacyPage from "@/pages/PrivacyPage";
-import TermsPage from "@/pages/TermsPage";
-import GarantiePage from "@/pages/GarantiePage";
-import AboutPage from "@/pages/AboutPage";
-import SEOCityPage from "@/pages/SEOCityPage";
-import BlogPage from "@/pages/BlogPage";
-import BlogPostPage from "@/pages/BlogPostPage";
-import ClientPortalPage from "@/pages/ClientPortalPage";
+const MLogin = lazy(() => import("@/mobile/pages/MLogin"));
+const MDashboard = lazy(() => import("@/mobile/pages/MDashboard"));
+const MLeads = lazy(() => import("@/mobile/pages/MLeads"));
+const MLeadDetail = lazy(() => import("@/mobile/pages/MLeadDetail"));
+const MQuoteCreate = lazy(() => import("@/mobile/pages/MQuoteCreate"));
+const MQuotes = lazy(() => import("@/mobile/pages/MQuotes"));
+const MQuoteDetail = lazy(() => import("@/mobile/pages/MQuoteDetail"));
+const MClients = lazy(() => import("@/mobile/pages/MClients"));
+const MClientDetail = lazy(() => import("@/mobile/pages/MClientDetail"));
+const MProjects = lazy(() => import("@/mobile/pages/MProjects"));
+const MProjectDetail = lazy(() => import("@/mobile/pages/MProjectDetail"));
+const MInvoices = lazy(() => import("@/mobile/pages/MInvoices"));
+const MInvoiceCreate = lazy(() => import("@/mobile/pages/MInvoiceCreate"));
+const MInvoiceDetail = lazy(() => import("@/mobile/pages/MInvoiceDetail"));
+const MRevenue = lazy(() => import("@/mobile/pages/MRevenue"));
+const MNotifications = lazy(() => import("@/mobile/pages/MNotifications"));
+const MProfile = lazy(() => import("@/mobile/pages/MProfile"));
+const MMore = lazy(() => import("@/mobile/pages/MMore"));
+const MAgenda = lazy(() => import("@/mobile/pages/MAgenda"));
+const AdminAgenda = lazy(() => import("@/pages/admin/AdminAgenda"));
+const AdminPlans = lazy(() => import("@/pages/admin/AdminPlans"));
+const SoumissionPage = lazy(() => import("@/pages/SoumissionPage"));
+const ContactPage = lazy(() => import("@/pages/ContactPage"));
+const FAQPage = lazy(() => import("@/pages/FAQPage"));
+const PrivacyPage = lazy(() => import("@/pages/PrivacyPage"));
+const TermsPage = lazy(() => import("@/pages/TermsPage"));
+const GarantiePage = lazy(() => import("@/pages/GarantiePage"));
+const AboutPage = lazy(() => import("@/pages/AboutPage"));
+const SEOCityPage = lazy(() => import("@/pages/SEOCityPage"));
+const BlogPage = lazy(() => import("@/pages/BlogPage"));
+const BlogPostPage = lazy(() => import("@/pages/BlogPostPage"));
+const ClientPortalPage = lazy(() => import("@/pages/ClientPortalPage"));
 
 // Admin Pages
-import AdminLogin from "@/pages/admin/AdminLogin";
-import AdminDashboard from "@/pages/admin/AdminDashboard";
-import AdminLeads from "@/pages/admin/AdminLeads";
-import AdminLeadDetail from "@/pages/admin/AdminLeadDetail";
-import AdminQuoteView from "@/pages/admin/AdminQuoteView";
-import AdminClients from "@/pages/admin/AdminClients";
-import AdminInvoices from "@/pages/admin/AdminInvoices";
-import AdminInvoiceDetail from "@/pages/admin/AdminInvoiceDetail";
-import AdminProjects from "@/pages/admin/AdminProjects";
-import AdminProjectDetail from "@/pages/admin/AdminProjectDetail";
-import AdminRevenue from "@/pages/admin/AdminRevenue";
+const AdminLogin = lazy(() => import("@/pages/admin/AdminLogin"));
+const AdminDashboard = lazy(() => import("@/pages/admin/AdminDashboard"));
+const AdminLeads = lazy(() => import("@/pages/admin/AdminLeads"));
+const AdminLeadDetail = lazy(() => import("@/pages/admin/AdminLeadDetail"));
+const AdminQuoteView = lazy(() => import("@/pages/admin/AdminQuoteView"));
+const AdminClients = lazy(() => import("@/pages/admin/AdminClients"));
+const AdminInvoices = lazy(() => import("@/pages/admin/AdminInvoices"));
+const AdminInvoiceDetail = lazy(() => import("@/pages/admin/AdminInvoiceDetail"));
+const AdminProjects = lazy(() => import("@/pages/admin/AdminProjects"));
+const AdminProjectDetail = lazy(() => import("@/pages/admin/AdminProjectDetail"));
+const AdminRevenue = lazy(() => import("@/pages/admin/AdminRevenue"));
 
-import AdminClientDetail from "@/pages/admin/AdminClientDetail";
-import AdminBlog from "@/pages/admin/AdminBlog";
-import AdminDiscounts from "@/pages/admin/AdminDiscounts";
-import AdminPricing from "@/pages/admin/AdminPricing";
-import AdminPolicies from "@/pages/admin/AdminPolicies";
-import AdminUsers from "@/pages/admin/AdminUsers";
-import AdminNotifications from "@/pages/admin/AdminNotifications";
-import AdminCatalog from "@/pages/admin/AdminCatalog";
-import AdminPortfolio from "@/pages/admin/AdminPortfolio";
-import AdminSocial from "@/pages/admin/AdminSocial";
+const AdminClientDetail = lazy(() => import("@/pages/admin/AdminClientDetail"));
+const AdminBlog = lazy(() => import("@/pages/admin/AdminBlog"));
+const AdminDiscounts = lazy(() => import("@/pages/admin/AdminDiscounts"));
+const AdminPricing = lazy(() => import("@/pages/admin/AdminPricing"));
+const AdminPolicies = lazy(() => import("@/pages/admin/AdminPolicies"));
+const AdminUsers = lazy(() => import("@/pages/admin/AdminUsers"));
+const AdminNotifications = lazy(() => import("@/pages/admin/AdminNotifications"));
+const AdminCatalog = lazy(() => import("@/pages/admin/AdminCatalog"));
+const AdminPortfolio = lazy(() => import("@/pages/admin/AdminPortfolio"));
+const AdminSocial = lazy(() => import("@/pages/admin/AdminSocial"));
 
 // Client Portal
-import ClientLogin from "@/pages/client/ClientLogin";
-import ClientDashboard from "@/pages/client/ClientDashboard";
-import LoginPage from "@/pages/LoginPage";
-import PublicSignaturePage from "@/pages/PublicSignaturePage";
+const ClientLogin = lazy(() => import("@/pages/client/ClientLogin"));
+const ClientDashboard = lazy(() => import("@/pages/client/ClientDashboard"));
+const LoginPage = lazy(() => import("@/pages/LoginPage"));
+const PublicSignaturePage = lazy(() => import("@/pages/PublicSignaturePage"));
 
 // Layout
 import PublicLayout from "@/components/layout/PublicLayout";
@@ -173,6 +173,7 @@ function App() {
       <div className="App">
         <BrowserRouter>
           <RouteTitle />
+          <Suspense fallback={<div className="min-h-screen bg-white flex items-center justify-center"><span className="text-[#d4af37] font-semibold animate-pulse">Chargement…</span></div>}>
           <Routes>
             {/* Public Routes */}
             <Route element={<PublicLayout />}>
@@ -292,6 +293,7 @@ function App() {
               <Route path="agenda" element={<MAgenda />} />
             </Route>
           </Routes>
+          </Suspense>
         </BrowserRouter>
         <Toaster position="top-right" richColors mobileOffset={{ top: 'calc(env(safe-area-inset-top) + 3.5rem)', left: '1rem', right: '1rem' }} />
       </div>
