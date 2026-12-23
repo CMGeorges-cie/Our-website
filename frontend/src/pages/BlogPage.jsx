@@ -107,9 +107,11 @@ export default function BlogPage() {
                   {posts.map((post) => (
                     <Card key={post.id} className="overflow-hidden hover-lift" data-testid={`blog-post-${post.slug}`}>
                       {post.featured_image && (
-                        <img 
-                          src={post.featured_image} 
+                        <img
+                          src={post.featured_image}
                           alt={post.title}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-48 object-cover"
                         />
                       )}
