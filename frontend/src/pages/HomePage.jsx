@@ -19,7 +19,11 @@ import {
   Phone,
   BadgeCheck,
   DollarSign,
-  Flame
+  Flame,
+  Instagram,
+  Facebook,
+  Youtube,
+  Music2
 } from 'lucide-react';
 import { CMGEORGES_PHONE, CMGEORGES_PHONE_LINK } from '@/lib/utils';
 
@@ -27,7 +31,7 @@ const services = [
   {
     icon: Hammer,
     title: 'Rénovation légère',
-    description: 'Rénovations intérieures et extérieures pour moderniser votre espace sans les tracas d\'un gros chantier.',
+    description: 'On modernise vos pièces sans ouvrir un gros chantier : planchers, moulures, calfeutrage et petites réparations. Propre, et fini dans les délais convenus.',
     href: '/services/renovation',
     image: 'https://images.unsplash.com/photo-1772567733034-f483af656d1a?w=600',
     features: ['Pose de planchers', 'Installation de moulures', 'Calfeutrage', 'Petites réparations']
@@ -35,7 +39,7 @@ const services = [
   {
     icon: Wrench,
     title: 'Entretien général',
-    description: 'Petits travaux et entretien régulier pour maintenir votre propriété en parfait état toute l\'année.',
+    description: 'La liste de petits travaux qui s\'accumule, on s\'en occupe : réparations mineures, joints à refaire, entretien de saison. Vous appelez, on passe, c\'est réglé.',
     href: '/services/entretien',
     image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600',
     features: ['Réparations mineures', 'Entretien saisonnier', 'Joints & scellants', 'Nettoyage après travaux']
@@ -43,7 +47,7 @@ const services = [
   {
     icon: Sofa,
     title: 'Mobilier & installation',
-    description: 'Assemblage et installation professionnelle de meubles IKEA, Wayfair et autres. Service rapide et soigné.',
+    description: 'Vos meubles IKEA ou Wayfair assemblés solidement, votre télé accrochée droite au mur, vos tablettes au niveau. On apporte nos outils et on repart avec les boîtes.',
     href: '/services/mobilier',
     image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600',
     features: ['Assemblage IKEA', 'TV murale & barre de son', 'Tablettes & ancrages', 'Déménagement léger']
@@ -51,7 +55,7 @@ const services = [
   {
     icon: Flame,
     title: 'Murs Accent — Cheminée & TV',
-    description: 'Transformez votre salon en un weekend. Panneaux rainurés, pierre, béton ciré — cheminée électrique CSA incluse.',
+    description: 'Un mur qui change tout le salon, installé en un weekend. Panneaux rainurés, pierre ou béton ciré, cheminée électrique CSA et support de télé inclus dans le forfait.',
     href: '/murs-accent',
     image: '/portfolio/murs/mod-a-noir-rainure.jpg',
     features: ['4 modèles', 'Cheminée CSA incluse', 'Support TV mural', 'Forfait tout inclus']
@@ -59,16 +63,21 @@ const services = [
 ];
 
 const whyChoose = [
-  { icon: BadgeCheck, title: 'Travail garanti', desc: 'Garantie de satisfaction sur tous nos travaux de rénovation et d\'entretien.' },
-  { icon: DollarSign, title: 'Prix transparents', desc: 'Soumission gratuite et détaillée. Des options pour tous les budgets, du petit entretien dès 65 $ aux projets Signature. Aucune surprise, aucun frais caché.' },
-  { icon: Clock, title: 'Respect des délais', desc: 'Nous respectons les échéanciers convenus. Votre temps est précieux.' },
-  { icon: Shield, title: 'Professionnel & encadré', desc: 'Travail soigné, soumission écrite et détaillée avant de commencer.' },
+  { icon: BadgeCheck, title: 'On revient si ça accroche', desc: 'Un détail qui accroche après notre départ? On revient le corriger gratuitement, sous 30 jours. C\'est écrit sur votre soumission.' },
+  { icon: DollarSign, title: 'Le prix, écrit avant de commencer', desc: 'Soumission gratuite et détaillée, noir sur blanc. Du petit travail dès 65 $ aux projets Signature, vous savez combien ça coûte avant qu\'on touche à quoi que ce soit.' },
+  { icon: Clock, title: 'On arrive à l\'heure', desc: 'On vous donne une heure, on la respecte. Si jamais on a du retard, on vous appelle avant, pas après.' },
+  { icon: Shield, title: 'Propre, du début à la fin', desc: 'Surfaces protégées, planchers couverts pendant les travaux, et on ramasse tout avant de partir.' },
 ];
 
 
 const platformIcons = {
-  instagram: '📸', tiktok: '🎵', facebook: '👍', youtube: '▶️'
+  instagram: Instagram, tiktok: Music2, facebook: Facebook, youtube: Youtube
 };
+
+function PlatformIcon({ platform, className }) {
+  const Icon = platformIcons[platform];
+  return Icon ? <Icon className={className} /> : null;
+}
 
 function SocialMediaSection() {
   const [posts, setPosts] = useState([]);
@@ -84,7 +93,7 @@ function SocialMediaSection() {
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-['Outfit']">
             Suivez-nous sur les <span className="text-[#d4af37]">réseaux sociaux</span>
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">Découvrez nos derniers projets et transformations en vidéo</p>
+          <p className="text-gray-400 max-w-2xl mx-auto">Nos derniers chantiers, en vidéo</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {posts.slice(0, 8).map((post) => (
@@ -94,12 +103,12 @@ function SocialMediaSection() {
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-colors flex items-center justify-center">
                 <div className="opacity-0 group-hover:opacity-100 transition-opacity text-center">
                   <ExternalLink className="h-6 w-6 text-white mx-auto mb-1" />
-                  <span className="text-white text-xs font-medium">
-                    {platformIcons[post.platform]} Voir sur {post.platform === 'instagram' ? 'Instagram' : post.platform === 'tiktok' ? 'TikTok' : post.platform}
+                  <span className="text-white text-xs font-medium flex items-center justify-center gap-1.5">
+                    <PlatformIcon platform={post.platform} className="h-3.5 w-3.5" /> Voir sur {post.platform === 'instagram' ? 'Instagram' : post.platform === 'tiktok' ? 'TikTok' : post.platform}
                   </span>
                 </div>
               </div>
-              <span className="absolute top-2 left-2 bg-black/70 text-white text-xs px-2 py-0.5 rounded">{platformIcons[post.platform]}</span>
+              <span className="absolute top-2 left-2 bg-black/70 text-white text-xs px-2 py-0.5 rounded inline-flex items-center"><PlatformIcon platform={post.platform} className="h-3.5 w-3.5" /></span>
             </a>
           ))}
         </div>
@@ -128,14 +137,15 @@ export default function HomePage() {
         <div className="container-main relative z-10">
           <div className="max-w-2xl">
             <span className="inline-block bg-[#d4af37]/20 text-[#d4af37] text-sm font-semibold px-4 py-1.5 rounded-full mb-6 border border-[#d4af37]/30">
-              Rénovation & Entretien — Montréal & Rive-Sud
+              Montréal et la Rive-Sud, depuis 2016
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 font-['Outfit']" data-testid="hero-title">
-              Transformez vos espaces avec <span className="text-[#d4af37]">Déco Touché</span>
+              Votre homme à tout faire à <span className="text-[#d4af37]">Montréal et sur la Rive-Sud</span>
             </h1>
             <p className="text-lg text-white/80 mb-8 max-w-xl">
-              Rénovation légère, entretien et installations professionnelles. 
-              Des résultats impeccables, garantis.
+              Rénovation légère, entretien, assemblage et installations.
+              On arrive à l'heure, on protège vos planchers, et on repart seulement quand tout est en ordre.
+              La soumission est gratuite et écrite, avant de commencer.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link to="/soumission">
@@ -164,7 +174,7 @@ export default function HomePage() {
           <div className="text-center mb-16">
             <span className="text-[#d4af37] font-semibold text-sm uppercase tracking-wider">Nos services</span>
             <h2 className="text-3xl md:text-4xl font-bold text-[#1a365d] mt-2 font-['Outfit']">
-              Des services professionnels pour votre propriété
+              Ce qu'on peut faire chez vous
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -204,7 +214,7 @@ export default function HomePage() {
             <div>
               <span className="text-[#d4af37] font-semibold text-sm uppercase tracking-wider">Notre engagement</span>
               <h2 className="text-3xl md:text-4xl font-bold text-[#1a365d] mt-2 mb-8 font-['Outfit']">
-                Pourquoi choisir <span className="text-[#d4af37]">Déco Touché?</span>
+                Pourquoi nos clients <span className="text-[#d4af37]">nous rappellent</span>
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {whyChoose.map((item, i) => (
@@ -321,10 +331,10 @@ export default function HomePage() {
       <section className="py-16 bg-[#d4af37]" data-testid="cta-section">
         <div className="container-main text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-[#1a365d] mb-4 font-['Outfit']">
-            Prêt à transformer votre espace?
+            Un projet en tête?
           </h2>
           <p className="text-[#1a365d]/80 mb-8 max-w-2xl mx-auto">
-            Obtenez une soumission gratuite et sans engagement. Notre équipe vous répondra sous 24 heures.
+            Écrivez-nous ou appelez-nous. On vous répond sous 24 heures, et la soumission est gratuite, sans engagement.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link to="/soumission">
