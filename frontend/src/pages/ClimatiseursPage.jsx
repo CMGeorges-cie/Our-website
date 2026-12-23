@@ -15,7 +15,7 @@ export default function ClimatiseursPage() {
         title: 'Climatiseurs &',
         accent: 'thermopompes murales',
         subtitle: 'Un appareil propre consomme moins, refroidit mieux et vous fait respirer un air plus sain. Nettoyage en profondeur, entretien saisonnier et installation.',
-        image: 'https://images.unsplash.com/photo-1665522557947-bfcdbe97e567?w=1600&q=80',
+        image: 'https://images.unsplash.com/photo-1665522557947-bfcdbe97e567?w=1280&q=75',
       }}
       featuresTitle="Ce que nous faisons"
       features={[
