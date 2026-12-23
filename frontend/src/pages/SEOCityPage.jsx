@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { CheckCircle, ArrowRight, MapPin, Phone } from 'lucide-react';
+import { CheckCircle, ArrowRight, MapPin, Phone, Hammer, Wrench, Sofa, BedDouble, Tv, Monitor } from 'lucide-react';
 import { CMGEORGES_PHONE, CMGEORGES_PHONE_LINK } from '@/lib/utils';
 import { BRAND } from '@/config/brand';
 
@@ -40,12 +40,12 @@ const cityData = {
 };
 
 const services = [
-  { name: 'Rénovation légère', icon: '🔨', desc: 'Planchers, moulures, réparations' },
-  { name: 'Entretien général', icon: '🧰', desc: 'Petits travaux et entretien régulier' },
-  { name: 'Assemblage IKEA', icon: '🛋️', desc: 'Tous les meubles IKEA' },
-  { name: 'Assemblage JYSK', icon: '🛏️', desc: 'Lits, commodes, bureaux' },
-  { name: 'Installation TV', icon: '📺', desc: 'Fixation murale sécuritaire' },
-  { name: 'Sites web', icon: '💻', desc: 'Vitrine, e-commerce' }
+  { name: 'Rénovation légère', icon: Hammer, desc: 'Planchers, moulures, réparations' },
+  { name: 'Entretien général', icon: Wrench, desc: 'Petits travaux et entretien régulier' },
+  { name: 'Assemblage IKEA', icon: Sofa, desc: 'Tous les meubles IKEA' },
+  { name: 'Assemblage JYSK', icon: BedDouble, desc: 'Lits, commodes, bureaux' },
+  { name: 'Installation TV', icon: Tv, desc: 'Fixation murale sécuritaire' },
+  { name: 'Sites web', icon: Monitor, desc: 'Vitrine, e-commerce' }
 ];
 
 export default function SEOCityPage({ city: propCity }) {
@@ -134,7 +134,7 @@ export default function SEOCityPage({ city: propCity }) {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
             {services.map((service, idx) => (
               <Card key={idx} className="p-6 text-center hover-lift">
-                <span className="text-4xl mb-4 block">{service.icon}</span>
+                <service.icon className="h-10 w-10 text-[#d4af37] mx-auto mb-4 block" />
                 <h3 className="font-semibold text-[#1a365d] mb-2">{service.name}</h3>
                 <p className="text-sm text-gray-500">{service.desc}</p>
               </Card>
