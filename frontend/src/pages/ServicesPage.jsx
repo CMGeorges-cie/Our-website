@@ -8,7 +8,7 @@ const services = [
   {
     icon: Flame,
     title: 'Murs Accent — Cheminée & Télé',
-    description: 'Transformez votre salon en un weekend. Panneaux rainurés, pierre, béton ciré — cheminée électrique CSA incluse. Forfait tout inclus.',
+    description: 'Un mur d\'accent installé en un weekend : panneaux rainurés, pierre ou béton ciré. La cheminée électrique CSA et le support de télé sont inclus dans le forfait, il n\'y a rien d\'autre à acheter.',
     href: '/murs-accent',
     image: '/portfolio/murs/mod-a-noir-rainure.jpg',
     features: ['Cheminée électrique CSA', 'Support TV mural', 'Panneaux sur mesure', '4 modèles disponibles'],
@@ -18,7 +18,7 @@ const services = [
   {
     icon: Hammer,
     title: 'Rénovation légère',
-    description: 'Rénovations intérieures pour moderniser votre espace. Planchers, moulures, cloisons sèches.',
+    description: 'Planchers à poser, moulures à installer, un mur de gyproc à fermer. On modernise vos pièces sans ouvrir un gros chantier qui dure des semaines.',
     href: '/services/renovation',
     image: 'https://images.unsplash.com/photo-1772567733034-f483af656d1a?w=600',
     features: ['Planchers', 'Moulures & plinthes', 'Gyproc', 'Calfeutrage'],
@@ -27,7 +27,7 @@ const services = [
   {
     icon: Wrench,
     title: 'Entretien général',
-    description: 'Petits travaux et entretien régulier pour maintenir votre propriété en parfait état.',
+    description: 'Toutes les petites affaires qui traînent : une poignée lousse, un joint à refaire, du calfeutrage fini. On passe, on règle ça, on repart.',
     href: '/services/entretien',
     image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600',
     features: ['Réparations', 'Joints & scellants', 'Entretien saisonnier', 'Nettoyage'],
@@ -36,7 +36,7 @@ const services = [
   {
     icon: Sofa,
     title: 'Mobilier & installation',
-    description: 'Assemblage de meubles IKEA, Wayfair et plus — et tout ce qui s\'installe au mur : TV, tablettes, cadres, tringles.',
+    description: 'On assemble vos meubles IKEA, Wayfair et autres, et on installe ce qui va au mur : télé, tablettes, cadres et tringles. Solide, droit et au niveau.',
     href: '/services/mobilier',
     image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600',
     features: ['Assemblage IKEA', 'TV murale & barre de son', 'Tablettes & ancrages', 'Déménagement léger'],
@@ -45,7 +45,7 @@ const services = [
   {
     icon: Sparkles,
     title: 'Décoration — Vente + Installation',
-    description: 'Nouveau : on vend ET on installe ta déco. Miroirs LED, murs-galeries, foyers électriques, papier peint, stores sur mesure — chaque prix est expliqué, produit et pose compris.',
+    description: 'On vous vend la déco et on l\'installe nous-mêmes : miroirs LED, murs-galeries, foyers électriques, papier peint et stores sur mesure. Le prix annoncé comprend le produit et la pose, sans surprise à la fin.',
     href: '/services/decoration',
     image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600',
     features: ['Paniers tout inclus dès 429 $', 'Mesure 49 $ déduite', 'Pose au niveau laser', 'Zéro travaux, pose propre'],
@@ -56,7 +56,7 @@ const services = [
     icon: KeyRound,
     title: 'Home staging',
     subtitle: 'Valorisation immobilière',
-    description: 'On prépare ta maison ou ton condo pour la vente : désencombrement, dépersonnalisation, réaménagement avec tes meubles et touches déco qui donnent le coup de cœur aux acheteurs. Consultation, mise en scène partielle ou complète, à Longueuil, Brossard, Montréal et sur la Rive-Sud.',
+    description: 'Vous vendez votre maison ou votre condo? On le prépare pour les photos et les visites : désencombrement, réaménagement avec vos meubles et petites touches déco qui aident les acheteurs à se projeter. Consultation, mise en scène partielle ou complète, à Longueuil, Brossard, Montréal et sur la Rive-Sud.',
     href: '/services/decoration',
     image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600',
     features: ['Désencombrement', 'Dépersonnalisation', 'Réaménagement avec tes meubles', 'Touches déco qui font vendre'],
@@ -67,7 +67,7 @@ const services = [
   {
     icon: Snowflake,
     title: 'Climatiseurs & thermopompes murales',
-    description: 'Nettoyage, entretien et installation de climatiseurs et thermopompes murales pour un air sain et un rendement optimal.',
+    description: 'Nettoyage complet de votre climatiseur ou thermopompe murale : filtres, serpentin et drain. Un appareil propre pousse mieux, dure plus longtemps et ne sent pas le renfermé. Installation et entretien de saison aussi offerts.',
     href: '/services/climatiseurs',
     image: 'https://images.unsplash.com/photo-1631545806609-35d4ae440431?w=600',
     features: ['Nettoyage complet', 'Entretien saisonnier', 'Installation', 'Diagnostic'],
@@ -83,12 +83,12 @@ export default function ServicesPage() {
         <div className="container-main text-center">
           <span className="text-[#d4af37] font-semibold text-sm uppercase tracking-wider">Nos services</span>
           <h1 className="text-4xl sm:text-5xl font-bold text-white mt-2 mb-4 font-['Outfit']">
-            Services professionnels <span className="text-[#d4af37]">Déco Touché</span>
+            Nos services, <span className="text-[#d4af37]">expliqués simplement</span>
           </h1>
           <p className="text-white/70 max-w-2xl mx-auto">
-            Rénovation, entretien et installation de mobilier.
-            Des résultats impeccables pour votre propriété à Montréal et la Rive-Sud.
-            Des options pour tous les budgets : assemblage dès 65 $, nettoyage de thermopompe à 189 $ l'unité, paniers déco tout inclus dès 429 $.
+            Rénovation légère, entretien, assemblage et installations : voici ce qu'on fait chez vous, à Montréal et sur la Rive-Sud.
+            Les prix de départ sont écrits : assemblage dès 65 $, nettoyage de thermopompe à 189 $ l'unité, paniers déco tout inclus dès 429 $.
+            La soumission est toujours gratuite, détaillée et sans engagement.
           </p>
         </div>
       </section>
