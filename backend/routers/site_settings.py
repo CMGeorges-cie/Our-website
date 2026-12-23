@@ -41,10 +41,17 @@ class TrustSettings(BaseModel):
     clients_count: str = ""
 
 
+class PromoSettings(BaseModel):
+    enabled: bool = False
+    text: str = ""
+    link: str = ""
+
+
 class SiteSettings(BaseModel):
     payment_terms: Dict[str, PaymentTerms]
     reviews: ReviewsSettings
     trust: TrustSettings
+    promo: PromoSettings = PromoSettings()
 
 
 DEFAULTS = SiteSettings(
