@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { Phone, Mail } from 'lucide-react';
 import { BRAND } from '@/config/brand';
 import { useSiteSettings, paymentTermsFor } from '@/lib/publicData';
 
@@ -154,13 +155,13 @@ export default function FAQPage() {
                 href={BRAND.phone.link} 
                 className="inline-flex items-center justify-center px-6 py-3 bg-[#d4af37] text-[#1a365d] font-bold rounded-lg hover:bg-[#d4af37]/90 transition-colors"
               >
-                📞 {BRAND.phone.display}
+                <Phone className="h-5 w-5 mr-2" /> {BRAND.phone.display}
               </a>
               <a 
                 href={`mailto:${BRAND.email}`} 
                 className="inline-flex items-center justify-center px-6 py-3 border-2 border-white text-white font-medium rounded-lg hover:bg-white hover:text-[#1a365d] transition-colors"
               >
-                ✉️ {BRAND.email}
+                <Mail className="h-5 w-5 mr-2" /> {BRAND.email}
               </a>
             </div>
           </div>
